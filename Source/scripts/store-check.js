@@ -9,9 +9,10 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > 0 ? path.resolve(process.argv[i + 1]) : def; };
-const LISTING = arg('--listing', path.join(ROOT, '..', 'StoreListing'));
-const ASSETS = arg('--assets', path.join(ROOT, '..', 'StoreAssets'));
-const MANIFEST = arg('--manifest', [path.join(ROOT, '..', 'Package', 'AppxManifest.xml'), path.join(ROOT, 'dist', 'AppxManifest.xml')].find((p) => fs.existsSync(p)));
+const handover = path.join(ROOT, '..', 'Handover');
+const LISTING = arg('--listing', path.join(handover, 'Store'));
+const ASSETS = arg('--assets', path.join(handover, 'Store'));
+const MANIFEST = arg('--manifest', [path.join(ROOT, 'dist', 'AppxManifest.xml'), path.join(handover, 'Evidence', 'AppxManifest.xml')].find((p) => fs.existsSync(p)));
 
 let fails = 0; let warns = 0;
 const ok = (m) => console.log(`  PASS  ${m}`);

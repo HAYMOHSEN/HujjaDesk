@@ -1,0 +1,15 @@
+
+> hujjadesk@1.0.0 fuzz
+> node test/fuzz/fuzz.js
+
+{
+ "files": 2640,
+ "read": 1413,
+ "rejected": {
+  "corrupt": 946,
+  "no_text": 38,
+  "unsupported": 243
+ },
+ "slowestMs": 5604,
+ "failures": 0
+}

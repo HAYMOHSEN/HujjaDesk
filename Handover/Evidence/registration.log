@@ -1,0 +1,9 @@
+
+Name              : Jotech.HujjaDesk
+Version           : 1.0.0.0
+Status            : Ok
+SignatureKind     : None
+IsDevelopmentMode : True
+
+Start menu activation and Arabic first-run UI verified using Windows UI Automation. Navigation, file picker, sample deck, panel options and onboarding controls exposed accessible names.
+Removed this development registration with PreserveApplicationData. Clean-machine uninstall data behavior remains unverified.

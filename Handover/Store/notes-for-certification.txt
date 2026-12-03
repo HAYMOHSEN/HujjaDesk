@@ -1,0 +1,14 @@
+HujjaDesk is an offline rehearsal tool for presentations, thesis defenses and proposals. No account, no sign-in and no internet connection are needed.
+
+Test path (about 3 minutes):
+1. Launch HujjaDesk. Read or skip the 3-step welcome.
+2. On "New review", click "No file at hand? Try a sample thesis deck" (a bundled fictional sample). You can also click "Choose file..." and pick any .pptx, .docx, .pdf, .odp, .odt, .txt or .md file.
+3. Keep "Thesis & research defense committee" selected and click "Start the cross-examination".
+4. On the review page, click questions in the list, type an answer (saved automatically) and set "Needs work" or "Ready". Open the Coverage, Figures and Document tabs.
+5. Click "Rehearse": Start the timer, "Show answer framework", then "Ready" (keys: Space, R, 1, 2).
+6. Click "Export", keep "Defense kit (PDF)" and choose a folder.
+7. Settings: app language (English / Arabic), theme, review history on/off, "Delete all reviews".
+
+Capability: runFullTrust is required because HujjaDesk is a desktop (Win32) app packaged as MSIX. It does not use the network, camera, microphone or location. Analysis uses local files. PDF export also uses a temporary local HTML file. Browser and email links open externally when selected.
+
+Privacy policy: https://getjotech.com/hujjadesk/privacy

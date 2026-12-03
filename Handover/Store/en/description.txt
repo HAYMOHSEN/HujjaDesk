@@ -1,0 +1,7 @@
+Prepare for a thesis defense, proposal review or pitch by practising questions about your own document. Open a presentation, report or text file, then choose a thesis committee, grant panel, investor, executive board or client. HujjaDesk uses local rules to flag wording and topics that may deserve an explanation.
+
+Review passages behind wording flags, inspect coverage by topic and compare figures across sections. Add your own questions, draft answers and mark what needs practice. Use timed rehearsal to work through the list. When the document changes, re-check it to retain answers for matching questions. Export a printable PDF or HTML defense kit.
+
+The interface and practice questions are available in English and Arabic. Document analysis runs on your PC. Saved reviews include extracted text and answers. You can turn history off or delete saved reviews in Settings. A fictional sample deck is included in each language.
+
+Supported formats are PPTX, DOCX, text-based PDF, ODP, ODT, TXT and Markdown. Image-only scans need a text layer. Review prompts are suggestions. The author determines whether a claim is accurate.
