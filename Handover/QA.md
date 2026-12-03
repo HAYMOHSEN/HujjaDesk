@@ -37,9 +37,21 @@ The baseline suite assumed the OS used English. The final harness sets an Englis
 
 The exact final MSIX completed the local Centennial workflow in WACK 10.0.28000.2957 with overall PASS, 23 passing tests and one optional failure. The optional Blocked executables test detected CreateProcessW and executable-name strings in Electron, Chromium resources, graphics libraries and app.asar. Source inspection identified the fixed document-reader utility process and external browser or email links. No application code invoking a command interpreter was found. Keep the finding for reviewer questions. Evidence/final-wack-results.xml retains the complete requirements section.
 
+## Clean Windows VM verification, 3 December 2026
+
+The SHA-256 of the final MSIX matched the recorded release digest. The available machine runs Windows 11 Home Single Language build 26200. Windows reports an active hypervisor, but the host inventory found no accessible Windows Sandbox, Hyper-V management tools, VirtualBox, VMware or QEMU guest manager. A search of the local Downloads and Documents folders and the D: drive found no Windows installation ISO or guest disk. No remote Windows guest was connected.
+
+| Guest check | Result |
+| --- | --- |
+| Install the test-signed copy of the final MSIX | Not run. A clean Windows x64 guest is required. |
+| Launch from Start under a normal guest user | Not run. No installed guest instance was available. |
+| Uninstall and inspect remaining user data | Not run. No guest installation was available to remove. |
+
+The earlier development registration and Start-menu activation remain recorded above. To complete this test, supply a disposable Windows x64 VM or an authorized guest image or installation ISO. The local signing and acceptance steps are in START_HERE.md.
+
 ## Remaining acceptance work
 
-- The configured privacy address returned HTTP 404. The owner must approve and host Store/privacy.html or provide a working replacement URL. A replacement in the app requires a rebuild and affected checks.
+- The owner is handling privacy-policy hosting. The previous URL check returned HTTP 404. Verify the public page after hosting.
 - Validate a test-signed copy on a clean Windows device without Node or development tools. Check installation, launch, core workflows, uninstall and residual data. An installed upgrade needs a prior released version if one exists. The declared Windows 10 minimum was not exercised here.
 - A live Narrator listening session, real multi-monitor DPI changes, forced Windows contrast themes and system-level power-loss recovery were not exercised. No formal accessibility or crash-recovery certification is claimed.
 - The final package remains unsigned for Store delivery. Raw machine-wide WACK inventory stays local. The handover includes only HujjaDesk test results.
