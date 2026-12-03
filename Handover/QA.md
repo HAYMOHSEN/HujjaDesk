@@ -39,15 +39,19 @@ The exact final MSIX completed the local Centennial workflow in WACK 10.0.28000.
 
 ## Clean Windows VM verification, 3 December 2026
 
-The SHA-256 of the final MSIX matched the recorded release digest. The available machine runs Windows 11 Home Single Language build 26200. Windows reports an active hypervisor, but the host inventory found no accessible Windows Sandbox, Hyper-V management tools, VirtualBox, VMware or QEMU guest manager. A search of the local Downloads and Documents folders and the D: drive found no Windows installation ISO or guest disk. No remote Windows guest was connected.
+The SHA-256 of the final MSIX matched the recorded release digest. On the Windows 11 Home Single Language host, Oracle VirtualBox 7.2.22 was installed and a disposable x64 VM was created with EFI, TPM 2.0, two virtual CPUs, 6 GiB of RAM and an 80 GiB dynamically allocated disk. VirtualBox successfully started the empty VM headlessly and powered it off. Windows has yet to be installed in the guest.
+
+Microsoft lists registration as a prerequisite for the Windows 11 Enterprise evaluation. The owner confirmed that registration is pending. The evaluation ISO has not been downloaded. [Microsoft evaluation registration](https://info.microsoft.com/ww-landing-windows-11-enterprise.html)
+
+A separate local test copy was signed with the confirmed publisher subject. Its SHA-256 is 9e87d418777314f82044270a37904283ff414f13f100374e2d07273baaafb27a. Entry comparison found identical application payloads, manifest and block map. Signing updated the content types and added a code integrity catalog and package signature. The temporary non-exportable private key was deleted after signing. The public certificate and signed copy are staged for guest testing. The test certificate is valid for seven days from generation.
 
 | Guest check | Result |
 | --- | --- |
-| Install the test-signed copy of the final MSIX | Not run. A clean Windows x64 guest is required. |
+| Install the test-signed copy of the final MSIX | Not run. VM boot was verified, but its guest disk has no operating system. |
 | Launch from Start under a normal guest user | Not run. No installed guest instance was available. |
 | Uninstall and inspect remaining user data | Not run. No guest installation was available to remove. |
 
-The earlier development registration and Start-menu activation remain recorded above. To complete this test, supply a disposable Windows x64 VM or an authorized guest image or installation ISO. The local signing and acceptance steps are in START_HERE.md.
+The earlier development registration and Start-menu activation remain recorded above. After Microsoft evaluation registration, download the official x64 image, install Windows in the prepared VM, and run the lifecycle checks on the signed copy. The acceptance steps are in START_HERE.md.
 
 ## Remaining acceptance work
 
