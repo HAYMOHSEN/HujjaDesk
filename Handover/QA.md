@@ -39,19 +39,19 @@ The exact final MSIX completed the local Centennial workflow in WACK 10.0.28000.
 
 ## Clean Windows VM verification, 3 December 2026
 
-The SHA-256 of the final MSIX matched the recorded release digest. On the Windows 11 Home Single Language host, Oracle VirtualBox 7.2.22 was installed and a disposable x64 VM was created with EFI, TPM 2.0, two virtual CPUs, 6 GiB of RAM and an 80 GiB dynamically allocated disk. VirtualBox successfully started the empty VM headlessly and powered it off. Windows has yet to be installed in the guest.
+The owner completed Microsoft evaluation registration. The official US English x64 Windows 11 Enterprise Evaluation ISO (build 26300.9457, 8,225,329,152 bytes) downloaded successfully. Its SHA-256 matched Microsoft's published value, BC3F24086EBADC94489066B5AD78089E2CF5C3491E90E790BB81A2B199C10E38. [Microsoft evaluation media](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise) · [Microsoft verification values](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/verify-the-authenticity-of-a-windows-11-enterprise-evaluation-iso-file)
 
-Microsoft lists registration as a prerequisite for the Windows 11 Enterprise evaluation. The owner confirmed that registration is pending. The evaluation ISO has not been downloaded. [Microsoft evaluation registration](https://info.microsoft.com/ww-landing-windows-11-enterprise.html)
+The disposable VirtualBox 7.2.22 guest uses two vCPUs, 6 GiB RAM, an 80 GiB dynamic disk, UEFI Secure Boot and TPM 2.0. Windows Setup booted after applying the guest-specific ExitOptimizationEnabled setting and reached at least 51%. VirtualBox subsequently saved the execution state. Host free physical memory measured 2.74 GiB and free virtual memory 4.75 GiB while the guest was saved. [VirtualBox firmware issue](https://github.com/VirtualBox/virtualbox/issues/643)
 
 A separate local test copy was signed with the confirmed publisher subject. Its SHA-256 is 9e87d418777314f82044270a37904283ff414f13f100374e2d07273baaafb27a. Entry comparison found identical application payloads, manifest and block map. Signing updated the content types and added a code integrity catalog and package signature. The temporary non-exportable private key was deleted after signing. The public certificate and signed copy are staged for guest testing. The test certificate is valid for seven days from generation.
 
 | Guest check | Result |
 | --- | --- |
-| Install the test-signed copy of the final MSIX | Not run. VM boot was verified, but its guest disk has no operating system. |
+| Install the test-signed copy of the final MSIX | Not run. Windows Setup is checkpointed before the guest desktop and MSIX deployment. |
 | Launch from Start under a normal guest user | Not run. No installed guest instance was available. |
 | Uninstall and inspect remaining user data | Not run. No guest installation was available to remove. |
 
-The earlier development registration and Start-menu activation remain recorded above. After Microsoft evaluation registration, download the official x64 image, install Windows in the prepared VM, and run the lifecycle checks on the signed copy. The acceptance steps are in START_HERE.md.
+The earlier development registration and Start-menu activation remain recorded above. Resume the saved guest when host memory is available, finish Windows Setup and collect the guest lifecycle results. The acceptance steps are in START_HERE.md.
 
 ## Remaining acceptance work
 
