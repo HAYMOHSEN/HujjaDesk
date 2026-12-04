@@ -78,6 +78,18 @@ The one optional failure was **Blocked executables**. The static scan found a re
 
 WACK tested the signed copy with SHA-256 `121609eff1dec04004d8e0f2c1a0d02280adebffd7189c570abb3e91545fc957`. Its application files, manifest and block map match the unsigned Store candidate with SHA-256 `3bd843ba1c336c9b730f7eb6bd1f8d3853f21b7e494a1857ada5cdf9dfe3f1f8`. [Payload comparison](Evidence/payload-comparison.txt)
 
+### Submission decision for the optional Blocked executables finding
+
+**No application, manifest or package change is warranted for this finding.** Microsoft classifies Desktop Bridge test 4.2 as informational for Store onboarding. It targets a Windows 10 S compatibility issue where an app depends on launching an executable outside its package. The optimized MSIX passed all 13 required checks. Partner Center still reviews the submission and the declared `runFullTrust` capability. Windows S mode compatibility has not been tested. [Microsoft’s Desktop Bridge test guidance, section 4.2](https://learn.microsoft.com/en-us/windows/uwp/debug-test-perf/windows-desktop-bridge-app-tests) · [Microsoft’s full-trust capability guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/app-capability-declarations)
+
+| WACK match | Evidence from the optimized Store candidate |
+| --- | --- |
+| `CreateProcessW` and executable names in HujjaDesk.exe | The manifest launches the only EXE in the MSIX. Its PE executable code section matches the Electron 45.5.0 x64 binary in the cached build distribution byte for byte. |
+| Names in seven runtime files | Both Chrome scale-factor resource packs, resources.pak, icudtl.dat, d3dcompiler_47.dll, dxcompiler.dll and vk_swiftshader.dll each match that Electron distribution byte for byte. |
+| `cmd` and `ReG` in app.asar | The packaged PDF.js code uses `cmd` for undo/edit operations and PDF parsing. The exact mixed-case bytes `ReG` occur in the compressed IBM Plex Sans Arabic semibold font. WACK gives archive-level names without byte offsets, so these are corroborating matches. |
+
+The packaged main, preload and worker scripts matched the reviewed source byte for byte. For document analysis, Electron starts the bundled `src/worker/analysis-worker.js` using a fixed path and sends document inputs as a message. User actions can open two fixed HTTPS destinations or a fixed support email in the registered Windows handler, open the app’s log directory, or reveal a report the app exported. The review found no command-interpreter invocation, user-supplied command, or dependency on a separately installed executable for analysis or export. The existing capability justification covers the desktop process and local document reader. Clean Windows 11 sample and packaged export results are recorded above. [Individual WACK matches](Evidence/optimized-wack-results.xml) · [Capability justification](Store/runfulltrust-justification.txt)
+
 ## Previous MSIX on a clean Windows VM, 4 December 2026
 
 A fresh x64 guest installed Windows 11 Enterprise Evaluation from the official US English ISO. Its SHA-256 matched Microsoft's published value, `BC3F24086EBADC94489066B5AD78089E2CF5C3491E90E790BB81A2B199C10E38`. The guest reported build 26300.9457. VirtualBox 7.2.22 provided two vCPUs, 6 GiB of RAM, an 80 GiB virtual disk, Secure Boot and TPM 2.0. The test ran as the standard local Reviewer user with no Node.js executable on PATH. [Microsoft evaluation media](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise) · [Microsoft verification values](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/verify-the-authenticity-of-a-windows-11-enterprise-evaluation-iso-file)
