@@ -77,11 +77,26 @@ function excerptAround(original, oStart, oEnd, maxLen = 240) {
 }
 
 function sentenceBounds(norm, s, e) {
+  const stop = i => /[!?;\r\n]/.test(norm[i]) ||
+    (norm[i] === '.' && (i + 1 === norm.length || /\s/.test(norm[i + 1])));
   let a = s;
-  while (a > 0 && !/[.!?;\n]/.test(norm[a - 1]) && s - a < 400) a--;
+  while (a > 0 && !stop(a - 1) && s - a < 400) a--;
   let b = e;
-  while (b < norm.length && !/[.!?;\n]/.test(norm[b]) && b - e < 400) b++;
+  while (b < norm.length && !stop(b) && b - e < 400) b++;
   return [a, b];
+}
+
+function hasLocalCitation(norm, a, b) {
+  if (R.CITATION_MARKERS.some(re => re.test(norm.slice(a, b)))) return true;
+  // An explicit source caption immediately after a claim can supply its citation.
+  return /^[.!?;\r\n]\s*(?:sources?|references?|ref\.|المصدر|المصادر|المرجع|المراجع|مرجع)\s*[:：][ \t]*[\p{L}\p{N}[(]/u.test(norm.slice(b, b + 100));
+}
+
+function explicitlyMissing(norm, hit) {
+  const before = norm.slice(Math.max(0, hit.start - 60), hit.start);
+  const after = norm.slice(hit.end, hit.end + 60);
+  return /(?:^|[^\p{L}])(?:no|without|لم (?:نحدد|يحدد|نضع)|لا (?:توجد|يوجد|نملك))[\t ]+$/u.test(before) ||
+    /^[ \t]*[:：-]?[ \t]*(?:(?:is |was )?(?:tbd|missing|undetermined|not (?:yet )?(?:defined|allocated|available))|غير (?:محدده?|متاحه?))(?=$|[^\p{L}])/u.test(after);
 }
 
 /**
@@ -127,8 +142,8 @@ function analyze(input) {
     const found = [];
     for (const seg of segments) {
       const hits = findAll(p.terms, seg.norm);
-      if (hits.length) {
-        const h = hits[0];
+      const h = hits.find(hit => !explicitlyMissing(seg.norm, hit));
+      if (h) {
         found.push({ ref: refOf(seg), excerpt: excerptAround(seg.text, seg.map[h.start], seg.map[h.end - 1] + 1, 160) });
         if (found.length >= 4) break;
       }
@@ -153,7 +168,6 @@ function analyze(input) {
   };
 
   for (const seg of segments) {
-    const cited = R.CITATION_MARKERS.some((re) => re.test(seg.norm));
     const titleLen = seg.part === 'body' && seg.sec.title && seg.sec.body ? seg.sec.title.length : 0;
     for (const [type, det] of Object.entries(R.DETECTORS)) {
       const hits = findAll(det.terms, seg.norm);
@@ -167,7 +181,7 @@ function analyze(input) {
           if (/(statistically|احصائيا)\s*$/u.test(seg.norm.slice(Math.max(0, h.start - 20), h.start))) continue;
         }
         if (type === 'comparative' && hasAny(det.baselineMarkers, sentence)) continue;
-        if (type === 'evidence' && cited) continue;
+        if (type === 'evidence' && hasLocalCitation(seg.norm, sa, sb)) continue;
         if (type === 'superlative' && /(?:^|\s)(?:not|isn't|is not|ليس|ليست|غير)\s*$/u.test(seg.norm.slice(Math.max(0, h.start - 10), h.start))) continue;
         const oS = seg.map[h.start];
         const oE = seg.map[h.end - 1] + 1;
@@ -198,8 +212,8 @@ function analyze(input) {
   const figures = [];
   for (const seg of segments) {
     const figs = extractFigures(seg.norm, seg.map, seg.text);
-    const cited = R.CITATION_MARKERS.some((re) => re.test(seg.norm));
     for (const f of figs) {
+      const cited = hasLocalCitation(seg.norm, ...sentenceBounds(seg.norm, f.start, f.end));
       figures.push({ ...f, ref: refOf(seg), cited, excerpt: excerptAround(seg.text, f.origStart, f.origEnd, 180) });
     }
   }

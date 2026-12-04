@@ -2,13 +2,13 @@
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
-HujjaDesk 1.0.1 fixes PDF export to a drive root. Under Microsoft’s enforced S mode test policy, the installed update saved verified five-page PDFs to both the R: drive root and Documents. The previous WACK pass and startup timings apply to version 1.0.0.0. See the [readiness report](QA.md) for current evidence and remaining acceptance work. The owner is handling privacy-policy hosting.
+HujjaDesk 1.0.2 improves how English and Arabic coaching handles citations and missing topics. See the [release verification report](QA.md) for the current package checks, earlier Windows VM results and open acceptance work. The owner is handling privacy-policy hosting.
 
 ## Files
 
 | Path | Use |
 | --- | --- |
-| Package/HujjaDesk_1.0.1.0_x64.msix | Unsigned Store candidate, version 1.0.1.0 |
+| Package/HujjaDesk_1.0.2.0_x64.msix | Unsigned Store candidate, version 1.0.2.0 |
 | Local-test/HujjaDesk-Windows-x64.zip | Extract the whole ZIP to a writable folder and run HujjaDesk.exe for a portable smoke test |
 | HujjaDesk-source.zip | Updated source, lockfile, notices, sample files, regression tests and build scripts |
 | Store/en, Store/ar | Listing fields and captions for each language |
@@ -27,11 +27,11 @@ Extract the source archive to an empty directory. From Source on Windows x64, us
 .\scripts\build-windows.ps1
 ~~~
 
-The script runs dependency installation, unit and malformed-input tests, then builds dist/win-unpacked and dist/HujjaDesk_1.0.1.0_x64.msix. To test the resulting payload from Source, choose a fresh output directory:
+The script runs dependency installation, unit and malformed-input tests, then builds dist/win-unpacked and dist/HujjaDesk_1.0.2.0_x64.msix. To test the resulting payload from Source, choose a fresh output directory:
 
 ~~~powershell
 $kit = "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.0.26100.0\x64"
-& "$kit\makeappx.exe" unpack /p dist/HujjaDesk_1.0.1.0_x64.msix /d dist/verification
+& "$kit\makeappx.exe" unpack /p dist/HujjaDesk_1.0.2.0_x64.msix /d dist/verification
 node test/e2e/e2e.mjs dist/verification/app/HujjaDesk.exe
 node test/e2e/scaling.mjs dist/verification/app/HujjaDesk.exe
 node test/e2e/recovery.mjs dist/verification/app/HujjaDesk.exe
@@ -62,7 +62,7 @@ $wack = "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.
 ## Manual Partner Center submission
 
 1. Approve the bilingual privacy draft and serve it at the app’s configured privacy address. Open the link from Settings and verify the public page shows the HujjaDesk policy. That URL returned HTTP 404 during this review.
-2. Complete the clean-machine acceptance steps and retain the local WACK evidence. Check the package digest in SHA256SUMS.txt and confirm 1.0.1.0 remains eligible for this product.
+2. Complete the clean-machine acceptance steps and retain the local WACK evidence. Check the package digest in SHA256SUMS.txt and confirm 1.0.2.0 remains eligible for this product.
 3. In your HujjaDesk product, use the MSIX submission route and select the file in Package for the Packages section. Keep your chosen pricing, trial, markets and publishing schedule.
 4. In Store listings, use the description, optional feature lines, search terms and release notes in Store/en and Store/ar. Add the matching PNGs and captions in numeric order. The 300×300 tile is optional listing artwork. The package carries the manifest icons.
 5. In Properties, enter the approved privacy URL and the owner-confirmed support email haymohsen@gmail.com. Review accessibility and age-rating answers. Paste the restricted-capability explanation and reviewer walkthrough from Store into their respective fields. Review and submit when you choose.

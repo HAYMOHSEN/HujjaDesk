@@ -2,7 +2,41 @@
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
-## Current candidate 1.0.1.0 · drive-root PDF fix
+## Current candidate 1.0.2.0
+
+**Decision on 4 December 2026.** The Windows x64 candidate passed the full local certification run. The configured privacy URL still returned HTTP 404. Store submission remains blocked pending owner hosting, and several installed-device checks remain open.
+
+### Coaching quality
+
+The same 20 labeled English and Arabic cases were run on both engines. Expected decisions were recorded before the fix. A citation now applies to its own sentence or an immediately following source caption. Explicitly missing topics and placeholders can prompt a missing-topic question. A later affirmative mention in the same section still counts as coverage.
+
+| Expected decision | 1.0.1 | 1.0.2 |
+| --- | ---: | ---: |
+| Budget coverage, including missing and affirmative mentions | 4/8 | 8/8 |
+| Warning for an unsupported evidence claim | 4/8 | 8/8 |
+| Citation status of a figure | 2/4 | 4/4 |
+| **Total** | **10/20 (50%)** | **20/20 (100%)** |
+
+Each language improved from 5/10 to 10/10. These cases measure the two corrected behaviors. Overall coaching usefulness across document types and panels still needs independent human evaluation. The document readiness formula was preserved. [Before results](Evidence/1.0.2/before.txt) · [Current unit results](Evidence/1.0.2/unit.txt)
+
+### Release verification
+
+The Windows App Certification Kit returned **PASS**. All 13 required tests passed. Including optional tests, **23/24 passed (95.8%)**. The remaining optional finding was Blocked executables. The earlier investigation below documents the Electron runtime references involved. This rate measures local certification checks. Microsoft makes the Store decision. [Candidate certification results](Evidence/1.0.2/wack.xml)
+
+| Candidate check | Observed result |
+| --- | --- |
+| Automated unit and integration tests | 65/65 passed, including the 20 coaching cases. [Log](Evidence/1.0.2/unit.txt) |
+| Malformed documents | 2,640 processed with zero unexpected failures. [Log](Evidence/1.0.2/fuzz.log) |
+| Windows package workflows | 39/39 passed against the executable extracted from this MSIX, including analysis, rehearsal, saved answers, and PDF and HTML export. [Results](Evidence/1.0.2/e2e.json) |
+| Language and display scaling | Both languages passed at 100%, 125%, 150% and 200%. [Log](Evidence/1.0.2/scaling.log) |
+| Interrupted save recovery | After forced process termination, the saved bilingual answer reopened in History. [Log](Evidence/1.0.2/recovery.log) |
+| Manifest, assets and listing | 96 checks passed, zero warnings. [Log](Evidence/1.0.2/store.log) |
+| Locked production npm dependencies | The registry audit reported zero known vulnerabilities. It does not cover the bundled Chromium binary. [Audit](Evidence/1.0.2/production-audit.json) |
+| Deliverable consistency | The certification copy matched all 35 compared MSIX entries including the manifest and block map. All 27 portable files matched the Store payload. [Hashes and comparison](Evidence/1.0.2/parity.txt) |
+
+The clean Windows 11 lifecycle timings are from 1.0.0.0. The two S mode PDF destinations were verified on 1.0.1.0. Neither installed-VM run was repeated on 1.0.2.0. Windows 10 minimum-version testing, assistive-technology and physical multi-monitor checks, and retail Store-signed S mode remain open. The open items prevent assigning a verified percentage to overall Store submission readiness.
+
+## Previous candidate 1.0.1.0 · drive-root PDF fix
 
 **Resolved on 4 December 2026.** In 1.0.0.0 the writer tried to create the existing drive root and received `EPERM`. Version 1.0.1 skips directory creation for filesystem roots and retains the temporary-file write and rename for both destinations.
 

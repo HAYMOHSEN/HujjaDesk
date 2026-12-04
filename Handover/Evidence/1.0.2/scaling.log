@@ -1,0 +1,8 @@
+PASS en at 100% requested scale, devicePixelRatio 1
+PASS ar at 100% requested scale, devicePixelRatio 1
+PASS en at 125% requested scale, devicePixelRatio 1.25
+PASS ar at 125% requested scale, devicePixelRatio 1.25
+PASS en at 150% requested scale, devicePixelRatio 1.5
+PASS ar at 150% requested scale, devicePixelRatio 1.5
+PASS en at 200% requested scale, devicePixelRatio 2
+PASS ar at 200% requested scale, devicePixelRatio 2

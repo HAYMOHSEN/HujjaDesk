@@ -1,0 +1,28 @@
+✖ en budget | No budget has been allocated. (268.2172ms)
+✖ en budget | Budget: TBD. (116.7784ms)
+✔ en budget | Budget: $400 for supplies. (1.4792ms)
+✔ en budget | No budget existed in January. Our budget now covers three trips. (0.3861ms)
+✖ ar budget | لم نحدد الميزانية. (188.5007ms)
+✖ ar budget | الميزانية غير محددة. (0.8187ms)
+✔ ar budget | الميزانية تغطي ثلاث رحلات. (0.5466ms)
+✔ ar budget | لا توجد ميزانية سابقة. الميزانية الحالية تغطي السفر. (0.592ms)
+✖ en warning | Studies show better retention. Attrition fell [2]. (15.6639ms)
+✖ en warning | Attrition fell [2]. Studies show better retention. (6.626ms)
+✔ en warning | Studies show better retention [2]. (0.2417ms)
+✔ en warning | Studies show better retention. Source: Smith survey. (0.8607ms)
+✖ ar warning | تشير الدراسات إلى تحسن النتائج. انخفضت النفقات [٢]. (0.7451ms)
+✖ ar warning | انخفضت النفقات [٢]. تشير الدراسات إلى تحسن النتائج. (0.511ms)
+✔ ar warning | تشير الدراسات إلى تحسن النتائج [٢]. (0.3468ms)
+✔ ar warning | تشير الدراسات إلى تحسن النتائج. المصدر: تقرير الوزارة. (0.4332ms)
+✖ en figure | Margin was 18%. Revenue rose [4]. (0.4962ms)
+✔ en figure | Margin was 18% [4]. (0.2553ms)
+✖ ar figure | ارتفع الدخل [٤]. بلغت النسبة ١٨٪. (1.4652ms)
+✔ ar figure | بلغت النسبة ١٨٪ [٤]. (0.7958ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 10
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 723.085
