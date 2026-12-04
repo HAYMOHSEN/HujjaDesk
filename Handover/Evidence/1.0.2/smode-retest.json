@@ -1,0 +1,99 @@
+{
+  "version": "1.0.2.0",
+  "os": "Windows 11 Enterprise Evaluation 10.0.26300",
+  "user": "Reviewer",
+  "installType": "Update from 1.0.1.0 through Windows App Installer",
+  "storeSHA256": "7937884B02304C97B5676BC275E5B19E3E3E0BD66D06B2FFBAF8BD722147640B",
+  "sModeCopySHA256": "6FEBC456CB3C817872EBAD5F1E80314D525F0C6E047FFAB30638E5D07E572819",
+  "testPublisher": "CN=Appx Test Root Agency Ex",
+  "identicalAppAndAssetEntries": 33,
+  "manifestDifferences": [
+    "Identity/Publisher"
+  ],
+  "policy": {
+    "name": "SIPolicyAppxRootDevMode",
+    "eventId": 3099,
+    "recordId": 53,
+    "status": "0x0",
+    "sha256": "10E9DEFF4C05E897CF6A7195764829A8BA79EA8CF77A2613A4A633401ACE0458",
+    "systemInformationPolicy": "Enforced",
+    "systemInformationUserModePolicy": "Enforced"
+  },
+  "analysis": {
+    "file": "D:\\Fleet.docx",
+    "sha256": "547F3FAE91312BF4DC95CF994D4D4D88A45B77BAADC9002DF6D04E3FE2B05C70",
+    "sections": 6,
+    "questions": 12,
+    "panel": "Thesis & research defense committee"
+  },
+  "exports": [
+    {
+      "file": "root102.pdf",
+      "bytes": 112081,
+      "sha256": "6f7eaf5dd827375334983b5d0bacd8507296a662f5de217f690a81f9f150e29f",
+      "pages": 5,
+      "pageDimensionsPoints": [
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ]
+      ],
+      "renderedPages": 5,
+      "sourceFigures": [
+        "18%",
+        "$410,000"
+      ],
+      "savedTo": "R:\\Root102.pdf"
+    },
+    {
+      "file": "documents102.pdf",
+      "bytes": 112175,
+      "sha256": "1d7d8d3de1afcc24913b9afb4f108545c86cfbf88f3effbcd86716c07949e8f3",
+      "pages": 5,
+      "pageDimensionsPoints": [
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ],
+        [
+          594.96,
+          841.92
+        ]
+      ],
+      "renderedPages": 5,
+      "sourceFigures": [
+        "18%",
+        "$410,000"
+      ],
+      "savedTo": "C:\\Users\\Reviewer\\Documents\\Documents102.pdf"
+    }
+  ]
+}

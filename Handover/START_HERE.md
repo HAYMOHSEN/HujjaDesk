@@ -2,7 +2,7 @@
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
-HujjaDesk 1.0.2 improves how English and Arabic coaching handles citations and missing topics. See the [release verification report](QA.md) for the current package checks, earlier Windows VM results and open acceptance work. The owner is handling privacy-policy hosting.
+HujjaDesk 1.0.2 improves how English and Arabic coaching handles citations and missing topics. On a fresh Windows 11 installation, its first activation reached a usable welcome screen in 76.0 seconds and uninstall removed the registration and Start entry. Under the Microsoft S mode test policy, the installed update analyzed the fleet document and saved verified PDFs to the drive root and Documents. See the [release verification report](QA.md) for timings, evidence and open acceptance work. The owner is handling privacy-policy hosting.
 
 ## Files
 

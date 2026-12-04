@@ -34,7 +34,36 @@ The Windows App Certification Kit returned **PASS**. All 13 required tests passe
 | Locked production npm dependencies | The registry audit reported zero known vulnerabilities. It does not cover the bundled Chromium binary. [Audit](Evidence/1.0.2/production-audit.json) |
 | Deliverable consistency | The certification copy matched all 35 compared MSIX entries including the manifest and block map. All 27 portable files matched the Store payload. [Hashes and comparison](Evidence/1.0.2/parity.txt) |
 
-The clean Windows 11 lifecycle timings are from 1.0.0.0. The two S mode PDF destinations were verified on 1.0.1.0. Neither installed-VM run was repeated on 1.0.2.0. Windows 10 minimum-version testing, assistive-technology and physical multi-monitor checks, and retail Store-signed S mode remain open. The open items prevent assigning a verified percentage to overall Store submission readiness.
+### Clean Windows installation and first launch
+
+**Pass on the first activation.** At the first desktop sign-in on a new Windows 11 Enterprise Evaluation 26300.9457 system disk, the standard Reviewer account had no prior HujjaDesk registration, package profile or process. Windows registered `Jotech.HujjaDesk_1.0.2.0_x64__7ftfft0yzbp2p` with status `Ok`. The test used a signed copy of the final MSIX. Its app payload, manifest and block map matched the unsigned deliverable. [Package comparison and digests](Evidence/1.0.2/parity.txt)
+
+| First observed after the single activation | Elapsed time |
+| --- | ---: |
+| Packaged HujjaDesk process | 60.5 s |
+| Responding HujjaDesk window | 66.1 s |
+| Visible, enabled Skip button on the welcome screen | **76.0 s** |
+
+The same session dismissed the welcome screen, opened the bundled sample and reached the Export control. This was one first-sign-in trial. Windows scheduled the harness when Explorer was 210.3 seconds old. During OS setup, the VM was saved and resumed, and a later firmware stall required a cold boot. Both occurred before HujjaDesk installation. The timings start at app activation. [Guest lifecycle record](Evidence/1.0.2/clean-lifecycle.json)
+
+### Uninstall
+
+**Pass.** HujjaDesk closed and the standard Reviewer account removed the package. Five seconds after removal, Windows reported no package registration or Start entry. The package profile and both HujjaDesk folders under the user’s roaming and local AppData were absent. [Uninstall observations](Evidence/1.0.2/clean-lifecycle.json)
+
+### Document analysis under Windows S mode test restrictions
+
+**Pass.** Windows App Installer updated the existing 1.0.1.0 installation to 1.0.2.0. The standard Reviewer account opened the fleet board paper through the native file picker. HujjaDesk produced six sections and 12 questions for the thesis and research defense panel. [Installed version](Evidence/1.0.2/installed.png) · [Analysis result](Evidence/1.0.2/s-review.png)
+
+### PDF export under the same restrictions
+
+| Native Save dialog destination | Verified export |
+| --- | --- |
+| `R:\Root102.pdf` | **Pass.** 112,081 bytes. [Save destination](Evidence/1.0.2/root-target.png) · [Exported PDF](Evidence/1.0.2/root102.pdf) |
+| `C:\Users\Reviewer\Documents\Documents102.pdf` | **Pass.** 112,175 bytes. [Save destination](Evidence/1.0.2/documents-target.png) · [File in Documents](Evidence/1.0.2/documents-file.png) · [Exported PDF](Evidence/1.0.2/documents102.pdf) |
+
+Both files opened independently, rendered all five A4 pages and contained the source figures **18%** and **$410,000**. The Documents file was copied through Explorer to the evidence disk after saving. Code Integrity event 3099, record 53, confirmed activation of the Microsoft S mode test policy with status `0x0`. System Information showed both the policy and user-mode enforcement active. All 33 application and asset entries matched the Store candidate byte for byte. The QA manifest differed only in the publisher required by the Microsoft test signer. [Policy, package and PDF evidence](Evidence/1.0.2/smode-retest.json)
+
+Windows 10 minimum-version testing, assistive-technology and physical multi-monitor checks, and retail Store-signed S mode remain open. The open items prevent assigning a verified percentage to overall Store submission readiness.
 
 ## Previous candidate 1.0.1.0 · drive-root PDF fix
 
