@@ -72,7 +72,11 @@ The baseline suite assumed the OS used English. The final harness sets an Englis
 
 ## Windows App Certification Kit
 
-The optimized MSIX still requires a WACK run. The attempted certification rerun stopped at Windows elevation. The previous MSIX (SHA-256 beginning `0d5384b7`) completed the local Centennial workflow in WACK 10.0.28000.2957 with overall PASS, 23 passing tests and one optional failure. The optional Blocked executables test detected CreateProcessW and executable-name strings in Electron, Chromium resources, graphics libraries and app.asar. Source inspection identified the fixed document-reader utility process and external browser or email links. No application code invoking a command interpreter was found. Keep the finding for reviewer questions. Evidence/final-wack-results.xml retains the complete requirements section.
+**Overall PASS** on 4 December 2026. Windows App Certification Kit 10.0.28000.2957 completed the full x64 Centennial test on Windows 11 Home Single Language build 26200. The command exited with code 0. Of 24 tests, 23 passed, including every required test. [Optimized package WACK results](Evidence/optimized-wack-results.xml)
+
+The one optional failure was **Blocked executables**. The static scan found a reference to `CreateProcessW` in HujjaDesk.exe and executable-name strings in the packaged runtime and resources. The previous package produced the same optional finding. The XML lists the individual files and matches.
+
+WACK tested the signed copy with SHA-256 `121609eff1dec04004d8e0f2c1a0d02280adebffd7189c570abb3e91545fc957`. Its application files, manifest and block map match the unsigned Store candidate with SHA-256 `3bd843ba1c336c9b730f7eb6bd1f8d3853f21b7e494a1857ada5cdf9dfe3f1f8`. [Payload comparison](Evidence/payload-comparison.txt)
 
 ## Previous MSIX on a clean Windows VM, 4 December 2026
 
