@@ -2,9 +2,22 @@
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
-HujjaDesk 1.0.0.0 x64 ran on Windows 11 Home Single Language build 26200, with an Arabic system language. The test host has developer tooling. Identity in the final embedded manifest matches all three owner-supplied values. The only declared restricted capability is runFullTrust. The final MSIX SHA-256 is 3bd843ba1c336c9b730f7eb6bd1f8d3853f21b7e494a1857ada5cdf9dfe3f1f8.
+## Current candidate 1.0.1.0 · drive-root PDF fix
 
-## First-launch performance of the current MSIX
+**Resolved on 4 December 2026.** In 1.0.0.0 the writer tried to create the existing drive root and received `EPERM`. Version 1.0.1 skips directory creation for filesystem roots and retains the temporary-file write and rename for both destinations.
+
+Windows App Installer updated the previous package to 1.0.1.0 in the same Windows 11 Enterprise Evaluation build 26300 VM. The standard Reviewer account opened the same fleet board paper, received six sections and 12 review questions, and exported the report twice through the native Save dialog.
+
+| Destination | Version 1.0.0.0 | Version 1.0.1.0 |
+| --- | --- | --- |
+| Drive root | Failed with `EPERM` | **Pass.** Saved `R:\Root-Fixed.pdf`, 112,075 bytes. [Exported PDF](Evidence/1.0.1-root.pdf) |
+| Documents | Passed | **Pass.** Saved `C:\Users\Reviewer\Documents\Documents-Fixed.pdf`, 112,078 bytes. [Exported PDF](Evidence/1.0.1-documents.pdf) |
+
+Both files opened independently. All five A4 pages in each rendered and contained extractable text, including 18% and $410,000 from the source document. Code Integrity event 3099 (record 41) confirmed the same Microsoft S mode test policy as the previous run. System Information confirmed user-mode enforcement. The QA copy used Microsoft’s test publisher and signer. All 33 application and asset entries matched the Store package byte for byte. Retail Store-signed S mode testing remains unverified. [Package and PDF digests, policy and results](Evidence/1.0.1-root-retest.json)
+
+The unsigned candidate SHA-256 is `6cc1d85131be640a0a08bddea8eb7568351d2215eecd553d1ee89bbe4afdb9e1`. All 45 unit tests and 39 Windows GUI checks passed. All 2,640 malformed inputs completed with zero unexpected failures. Store checks reported zero failures or warnings. The WACK result and startup measurements below apply to 1.0.0.0. WACK remains pending for 1.0.1.0.
+
+## First-launch performance of version 1.0.0.0
 
 The optimized package opened on the first activation in both matched clean Windows 11 trials. Its responding window appeared a median **7.5 seconds earlier**. The median time to use the welcome screen improved by **0.5 seconds**, within the observed run-to-run variation.
 
@@ -52,7 +65,7 @@ The supplied Electron app already performed local document analysis, review hist
 - Recorded the confirmed identity, corrected the placeholder warning, added a local Windows SDK packaging route and included third-party notices. The Windows build command explicitly disables publishing.
 - Rewrote listing claims about source references and automatic deletion. Captured the final screens with fictional English and Arabic documents. Replaced the unsupported post-uninstall deletion guarantee in the privacy draft.
 
-## Checks executed
+## Checks executed on version 1.0.0.0
 
 | Check | Result |
 | --- | --- |
@@ -70,7 +83,7 @@ A separate recovery test forcibly terminated an isolated app after its autosave 
 
 The baseline suite assumed the OS used English. The final harness sets an English preference for language-specific English assertions, exercises a separate Arabic path, and runs with Electron's normal sandbox configuration. The scale suite uses both bundled samples. Test durations include harness overhead and are not performance benchmarks.
 
-## Windows App Certification Kit
+## Windows App Certification Kit for version 1.0.0.0
 
 **Overall PASS** on 4 December 2026. Windows App Certification Kit 10.0.28000.2957 completed the full x64 Centennial test on Windows 11 Home Single Language build 26200. The command exited with code 0. Of 24 tests, 23 passed, including every required test. [Optimized package WACK results](Evidence/optimized-wack-results.xml)
 
@@ -90,7 +103,7 @@ WACK tested the signed copy with SHA-256 `121609eff1dec04004d8e0f2c1a0d02280adeb
 
 The packaged main, preload and worker scripts matched the reviewed source byte for byte. For document analysis, Electron starts the bundled `src/worker/analysis-worker.js` using a fixed path and sends document inputs as a message. User actions can open two fixed HTTPS destinations or a fixed support email in the registered Windows handler, open the app’s log directory, or reveal a report the app exported. The review found no command-interpreter invocation, user-supplied command, or dependency on a separately installed executable for analysis or export. The existing capability justification covers the desktop process and local document reader. Clean Windows 11 sample and packaged export results are recorded above. [Individual WACK matches](Evidence/optimized-wack-results.xml) · [Capability justification](Store/runfulltrust-justification.txt)
 
-## Document analysis and PDF export under S mode restrictions
+## Previous S mode workflow on version 1.0.0.0
 
 **Document analysis passed. PDF export passed to Documents and failed when saving directly to a drive root.** The test used the installed app, its standard file dialogs and the standard Reviewer account. [Guest evidence and package hashes](Evidence/s-mode-workflow.json)
 
@@ -104,7 +117,7 @@ The packaged main, preload and worker scripts matched the reviewed source byte f
 
 The production candidate kept its original publisher and SHA-256. For this pre-submission test, a separate copy used Microsoft’s supplied Appx test publisher and signer. All 33 application and asset entries matched the candidate byte for byte, and the manifest differed only in its publisher. This establishes the observed workflows under Microsoft’s enforced test policy. A retail S mode device using a Store-signed package remains untested. [Microsoft’s S mode test procedure](https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-test-windows-s)
 
-The drive-root save is an open application defect. A follow-up should handle an existing root directory and retest a drive root and a normal folder with the installed MSIX.
+The drive-root defect found in this run was fixed in 1.0.1.0. Both destination retests are recorded at the top of this report.
 
 ## Previous MSIX on a clean Windows VM, 4 December 2026
 

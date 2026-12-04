@@ -12,6 +12,20 @@ const { buildReportHtml } = require('../../src/core/report-html');
 const tmpdir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'hujja-store-'));
 const FIX = (n) => path.join(__dirname, '..', 'fixtures', 'files', n);
 
+test('a root-level export proceeds directly to opening its temporary file', async (t) => {
+  const root = path.parse(path.resolve('.')).root;
+  const target = path.join(root, 'defense.pdf');
+  const mkdir = t.mock.method(fs.promises, 'mkdir', () => assert.fail('mkdir called on root'));
+  const readOnly = Object.assign(new Error('read-only test destination'), { code: 'EROFS' });
+  t.mock.method(fs.promises, 'open', async (temp, flags) => {
+    assert.equal(path.dirname(temp), root);
+    assert.equal(flags, 'w');
+    throw readOnly;
+  });
+  await assert.rejects(atomicWrite(target, Buffer.alloc(0), { backup: false }), readOnly);
+  assert.equal(mkdir.mock.callCount(), 0);
+});
+
 async function makeSession(store, file = 'en_pitch.pptx', persona = 'investor') {
   const job = await runJob({ filePath: FIX(file), persona, lang: 'auto', maxQuestions: 20, includeNotes: true });
   const s = sessions.createSession({ file: { name: file, ext: path.extname(file).slice(1), size: 1, path: FIX(file) }, job, persona, lang: 'auto', maxQuestions: 20, includeNotes: true });

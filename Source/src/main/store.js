@@ -47,7 +47,11 @@ function enqueue(file, fn) {
 
 async function atomicWrite(file, data, { backup = true } = {}) {
   return enqueue(file, async () => {
-    await fs.promises.mkdir(path.dirname(file), { recursive: true });
+    const directory = path.dirname(path.resolve(file));
+    // Windows can reject recursive mkdir on an existing drive or share root.
+    if (directory !== path.parse(directory).root) {
+      await fs.promises.mkdir(directory, { recursive: true });
+    }
     const tmp = `${file}.tmp-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
     const fh = await fs.promises.open(tmp, 'w');
     try {
