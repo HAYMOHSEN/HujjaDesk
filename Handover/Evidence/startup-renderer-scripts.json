@@ -1,0 +1,25 @@
+[
+  {
+    "name": "before",
+    "scripts": [
+      "app://hujja/js/app.js",
+      "app://hujja/js/dom.js",
+      "app://hujja/js/i18n.js",
+      "app://hujja/js/icons.js",
+      "app://hujja/js/labels.js",
+      "app://hujja/js/state.js",
+      "app://hujja/js/ui.js",
+      "app://hujja/js/views/help.js",
+      "app://hujja/js/views/history.js",
+      "app://hujja/js/views/rehearse.js",
+      "app://hujja/js/views/review.js",
+      "app://hujja/js/views/settings.js"
+    ]
+  },
+  {
+    "name": "after",
+    "scripts": [
+      "app://hujja/js/app.js"
+    ]
+  }
+]

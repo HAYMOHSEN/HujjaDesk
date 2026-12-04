@@ -15,9 +15,8 @@ const crypto = require('crypto');
 const log = require('./logger');
 const { Store, atomicWrite } = require('./store');
 const sessions = require('./sessions');
-const { buildReportHtml } = require('../core/report-html');
 const { PERSONAS, PERSONA_ORDER, PILLARS } = require('../core/engine/rules');
-const { SUPPORTED, LEGACY, LIMITS, extOf } = require('../core/extract');
+const { SUPPORTED, LEGACY, LIMITS, extOf } = require('../core/extract/formats');
 
 const APP_ID = 'com.jotech.hujjadesk';
 const PRIVACY_URL = 'https://getjotech.com/hujjadesk/privacy';
@@ -154,7 +153,6 @@ function createWindow() {
     y: st.y,
     minWidth: 900,
     minHeight: 620,
-    show: false,
     title: 'HujjaDesk',
     backgroundColor: themeBackground(),
     icon: path.join(__dirname, '..', 'renderer', 'img', 'icon-256.png'),
@@ -170,7 +168,6 @@ function createWindow() {
     },
   });
   if (st.maximized) win.maximize();
-  win.once('ready-to-show', () => win.show());
   win.on('close', saveWindowState);
   win.on('closed', () => { win = null; });
   win.webContents.on('render-process-gone', (_e, details) => {
@@ -457,6 +454,7 @@ function registerIpc() {
       if (r.canceled || !r.filePath) return { canceled: true };
       target = r.filePath;
     }
+    const { buildReportHtml } = require('../core/report-html');
     const html = buildReportHtml(s, {
       includeNotes: opts.includeNotes !== false, includeFigures: opts.includeFigures !== false, includeDismissed: !!opts.includeDismissed,
       version: app.getVersion(), fonts: reportFonts(),

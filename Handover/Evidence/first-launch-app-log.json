@@ -1,0 +1,7 @@
+{
+  "source": "HujjaDesk application log in the original 130.8-second guest run",
+  "entries": [
+    "2026-12-04T13:58:51.169Z INFO  start {\"version\":\"1.0.0\",\"electron\":\"45.5.0\",\"packaged\":true}",
+    "2026-12-04T13:59:22.710Z WARN  renderer unresponsive"
+  ]
+}

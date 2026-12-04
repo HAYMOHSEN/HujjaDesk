@@ -17,7 +17,7 @@ Manifest tiles (build/appx)
   PASS  Wide310x150Logo.png is 310×150 PNG
   PASS  LargeTile.png is 310×310 PNG
   PASS  exactly six tile images
-Package manifest (Handover\Evidence\AppxManifest.xml)
+Package manifest (Build\startup-perf\unpacked\AppxManifest.xml)
   PASS  Identity Name matches identity.json
   PASS  Identity Publisher matches
   PASS  Identity Version 1.0.0.0

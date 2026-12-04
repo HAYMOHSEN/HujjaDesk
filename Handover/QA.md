@@ -2,7 +2,44 @@
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
-HujjaDesk 1.0.0.0 x64 ran on Windows 11 Home Single Language build 26200, with an Arabic system language. The test host has developer tooling. Identity in the final embedded manifest matches all three owner-supplied values. The only declared restricted capability is runFullTrust. The final MSIX SHA-256 is 0d5384b7c2673d182bf3a510743c039dc9a4183afe2123ab10e0949fec17bb1b.
+HujjaDesk 1.0.0.0 x64 ran on Windows 11 Home Single Language build 26200, with an Arabic system language. The test host has developer tooling. Identity in the final embedded manifest matches all three owner-supplied values. The only declared restricted capability is runFullTrust. The final MSIX SHA-256 is 3bd843ba1c336c9b730f7eb6bd1f8d3853f21b7e494a1857ada5cdf9dfe3f1f8.
+
+## First-launch performance of the current MSIX
+
+The optimized package opened on the first activation in both matched clean Windows 11 trials. Its responding window appeared a median **7.5 seconds earlier**. The median time to use the welcome screen improved by **0.5 seconds**, within the observed run-to-run variation.
+
+| Build and clean run | Process observed | Responding window | Welcome screen usable |
+| --- | ---: | ---: | ---: |
+| Previous MSIX, A1 | 35.4 s | 47.2 s | 50.1 s |
+| Previous MSIX, A2 | 34.7 s | 45.8 s | 48.5 s |
+| Optimized MSIX, C1 | 37.6 s | 40.9 s | 50.1 s |
+| Optimized MSIX, C2 | 35.4 s | 37.0 s | 47.5 s |
+| **Median before → after** | **35.0 → 36.5 s** | **46.5 → 39.0 s** | **49.3 → 48.8 s** |
+
+Each trial restored the same powered-off, app-free checkpoint of Windows 11 Enterprise Evaluation 26300.9457, with two vCPUs and 6 GiB RAM. The standard Reviewer account had no HujjaDesk registration, profile or process. The harness waited at least 120 seconds after Explorer started, installed the package and timed one activation through its registered app ID. Timings exclude installation. The final milestone required a responding window and a visible, enabled Skip button detected through Windows UI Automation. Two trials per build establish the observed range. [Guest observations and Windows events](Evidence/startup-trials.json)
+
+### Very first Windows sign-in
+
+The optimized package also opened on its **first attempt at the first desktop sign-in** on a separately installed, blank virtual disk using the same official evaluation media and VM hardware. The common Startup test ran automatically without an added settling delay. Windows scheduled it when Explorer was 233 seconds old. The previous first-sign-in test did not record Explorer age.
+
+| First sign-in, one run per build | Process | Responding window | Welcome screen usable |
+| --- | ---: | ---: | ---: |
+| Previous MSIX | 43.0 s | 128.5 s | 130.8 s |
+| Optimized MSIX | 63.0 s | 65.2 s | 76.6 s |
+
+The optimized welcome screen was usable **54.2 seconds earlier** in this comparison. Its process appeared 20 seconds later, while the interval from process observation to usable UI fell from 87.8 to 13.6 seconds. First-sign-in Windows workloads varied across installations. The restored-checkpoint trials above give a more controlled estimate of the app change. [Previous first-sign-in log](Evidence/first-launch-rerun.jsonl) · [Optimized first-sign-in and matched trial logs](Evidence/startup-trials.json)
+
+### What caused the two-minute wait
+
+In the earlier 130.8-second first-sign-in run, Windows took about 43 seconds to start the packaged process. The Electron main process logged startup shortly afterward, then reported an unresponsive renderer about 32 seconds later. The old app kept its window hidden until Electron signaled its first paint. The first responding window appeared at 128.5 seconds and Skip became usable at 130.8 seconds. Windows first-sign-in work was also in progress. The logs establish where the delay occurred but cannot apportion the renderer stall between app work and guest resource contention. In the two matched baseline trials, Windows AppModel took 31.9 and 32.0 seconds from container creation to process creation, before application JavaScript could run. [Original app log](Evidence/first-launch-app-log.json) · [Original activation timeline](Evidence/first-launch-rerun.jsonl)
+
+The optimized build shows its main window as soon as Electron creates it, bundles twelve renderer modules into one production script and delays loading the document and export code until needed. An intermediate build with bundling and deferred imports alone took 72.5 seconds to show the window and 75.5 seconds to enable Skip in one trial. That intermediate run also flagged incomplete cleanup because the package profile still contained six files after removal. Its registration was gone and the follow-up found zero session JSON files. The earlier visible window appeared consistently with the change to window creation. [Renderer script trace](Evidence/startup-renderer-scripts.json)
+
+A diagnostic MSIX changed the package entry point to a small native program that immediately started the same Electron executable. Windows created that small process 0.82 seconds after container creation. HujjaDesk itself was first observed at 40.2 seconds, its window at 42.9 seconds and Skip at 54.3 seconds. The child retained the correct Windows package identity. Moving the entry point moved the delay with the Electron executable and provided no end-to-end gain in this run. The test does not identify an individual operating-system service causing the wait. The release keeps direct activation.
+
+### Installation, sample and removal
+
+Both matched optimized test installations registered normally, opened on the first request and loaded the bundled sample through the Export control. The app closed cleanly and uninstall removed the package registration and Start entry both times. All three inspected data directories were absent after C1. Five seconds after C2 removal, six files remained in the package profile, with zero saved session JSON files. At first sign-in on the new installation the sample also reached Export, uninstall removed the package and Start entry, and all three inspected data directories were absent. The tested signed copy had SHA-256 `121609eff1dec04004d8e0f2c1a0d02280adebffd7189c570abb3e91545fc957`. Its manifest, block map and app payload matched the unsigned deliverable. [File comparison](Evidence/payload-comparison.txt)
 
 ## Assessment and changes
 
@@ -26,7 +63,7 @@ The supplied Electron app already performed local document analysis, review hist
 | Layout | All eight English/Arabic and 100/125/150/200% combinations passed. Electron forced each device scale factor at the 900×620 minimum window. Six main views had no horizontal main-panel overflow. Settings controls had accessible names. |
 | Screenshots and listing | Twenty final Windows captures, ten per language, 1440×900. Contact-sheet review covered all screens. 96 local identity, asset and listing checks passed. |
 | Local packaging | Windows SDK MakeAppx 10.0.26100.0 packed and unpacked the final MSIX. The local-test ZIP was built from its extracted app and verified by ZIP CRC. |
-| Native Windows activation | Development registration returned Ok. Start-menu activation under the HujjaDesk package identity displayed the Arabic welcome screen. Windows UI Automation exposed navigation, file, sample and onboarding controls. The test registration was removed with application data preservation requested. |
+| Previous build, native Windows activation | Development registration returned Ok. Start-menu activation under the HujjaDesk package identity displayed the Arabic welcome screen. Windows UI Automation exposed navigation, file, sample and onboarding controls. The test registration was removed with application data preservation requested. |
 | Runtime dependencies | npm production audit reported zero known vulnerabilities at test time. The app embeds Electron, Chromium, IBM Plex Sans Arabic and the local document readers. Their notices are in Store/Notices. |
 
 A separate recovery test forcibly terminated an isolated app after its autosave indicator appeared. The same English/Arabic answer reopened in History after relaunch. See Evidence/recovery.log. All 27 portable files also matched the corresponding final MSIX entries byte for byte.
@@ -35,9 +72,9 @@ The baseline suite assumed the OS used English. The final harness sets an Englis
 
 ## Windows App Certification Kit
 
-The exact final MSIX completed the local Centennial workflow in WACK 10.0.28000.2957 with overall PASS, 23 passing tests and one optional failure. The optional Blocked executables test detected CreateProcessW and executable-name strings in Electron, Chromium resources, graphics libraries and app.asar. Source inspection identified the fixed document-reader utility process and external browser or email links. No application code invoking a command interpreter was found. Keep the finding for reviewer questions. Evidence/final-wack-results.xml retains the complete requirements section.
+The optimized MSIX still requires a WACK run. The attempted certification rerun stopped at Windows elevation. The previous MSIX (SHA-256 beginning `0d5384b7`) completed the local Centennial workflow in WACK 10.0.28000.2957 with overall PASS, 23 passing tests and one optional failure. The optional Blocked executables test detected CreateProcessW and executable-name strings in Electron, Chromium resources, graphics libraries and app.asar. Source inspection identified the fixed document-reader utility process and external browser or email links. No application code invoking a command interpreter was found. Keep the finding for reviewer questions. Evidence/final-wack-results.xml retains the complete requirements section.
 
-## Clean Windows VM verification, 4 December 2026
+## Previous MSIX on a clean Windows VM, 4 December 2026
 
 A fresh x64 guest installed Windows 11 Enterprise Evaluation from the official US English ISO. Its SHA-256 matched Microsoft's published value, `BC3F24086EBADC94489066B5AD78089E2CF5C3491E90E790BB81A2B199C10E38`. The guest reported build 26300.9457. VirtualBox 7.2.22 provided two vCPUs, 6 GiB of RAM, an 80 GiB virtual disk, Secure Boot and TPM 2.0. The test ran as the standard local Reviewer user with no Node.js executable on PATH. [Microsoft evaluation media](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise) · [Microsoft verification values](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/verify-the-authenticity-of-a-windows-11-enterprise-evaluation-iso-file)
 
@@ -52,7 +89,7 @@ For sideloading, the guest trusted a temporary public certificate in its machine
 
 The [guest event log](Evidence/clean-vm-lifecycle.jsonl) retains both attempts in order. The [guest screenshot](Evidence/clean-vm-launch.png) shows the installed app's welcome screen.
 
-## First launch on a second clean Windows installation, 4 December 2026
+## Previous MSIX at first sign-in on a second clean installation, 4 December 2026
 
 **Pass on the first attempt.** At first sign-in on a fresh virtual disk, the standard Reviewer account had no HujjaDesk registration, package profile or running process. The same test-signed MSIX installed on Windows 11 Enterprise Evaluation build 26300.9457. The test sent one Explorer activation request and continued observing the same process beyond the original 120-second cutoff.
 

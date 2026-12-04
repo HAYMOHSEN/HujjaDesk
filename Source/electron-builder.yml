@@ -5,10 +5,16 @@ directories:
   output: dist
   buildResources: build
 
+beforePack: ./scripts/bundle-renderer.cjs
+
 # Only what the app needs at run time.
 files:
   - package.json
   - src/**/*
+  - "!src/renderer/js/**/*"
+  - from: dist/bundled-renderer
+    to: src/renderer/js
+    filter: [app.js]
   - "!src/**/*.map"
   - "!**/*.md"
   - "!**/*.d.ts"
