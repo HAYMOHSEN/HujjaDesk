@@ -4,7 +4,7 @@
 
 ## Current candidate 1.0.2.0
 
-**Decision on 4 December 2026.** The Windows x64 candidate passed the full local certification run. The configured privacy URL still returned HTTP 404. Store submission remains blocked pending owner hosting, and several installed-device checks remain open.
+**Decision on 4 December 2026.** The Windows x64 candidate passed the full local certification run. Partner Center lists the verified [public bilingual privacy policy](https://haymohsen.github.io/HujjaDesk/). The Settings link in 1.0.2.0 still returns HTTP 404 at https://getjotech.com/hujjadesk/privacy. That address needs to serve or redirect to the policy before release.
 
 ### Coaching quality
 
@@ -214,7 +214,7 @@ The rerun reproduced the timeout and showed that the same activation reached the
 
 ## Remaining acceptance work
 
-- The owner is handling privacy-policy hosting. The previous URL check returned HTTP 404. Verify the public page after hosting.
+- GitHub Pages hosts the bilingual policy. Verify the app’s getjotech.com Settings link after configuring its redirect.
 - The clean Windows 11 run covered the lifecycle and one bundled sample. The extended installed-app workflow checklist in START_HERE.md, the declared Windows 10 minimum and an upgrade from a prior release (if one exists) remain open.
 - A live Narrator listening session, real multi-monitor DPI changes, forced Windows contrast themes and system-level power-loss recovery were not exercised. No formal accessibility or crash-recovery certification is claimed.
 - The final package remains unsigned for Store delivery. Raw machine-wide WACK inventory stays local. The handover includes only HujjaDesk test results.

@@ -2,7 +2,7 @@
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
-HujjaDesk 1.0.2 improves how English and Arabic coaching handles citations and missing topics. On a fresh Windows 11 installation, its first activation reached a usable welcome screen in 76.0 seconds and uninstall removed the registration and Start entry. Under the Microsoft S mode test policy, the installed update analyzed the fleet document and saved verified PDFs to the drive root and Documents. See the [release verification report](QA.md) for timings, evidence and open acceptance work. The owner is handling privacy-policy hosting.
+HujjaDesk 1.0.2 improves how English and Arabic coaching handles citations and missing topics. On a fresh Windows 11 installation, its first activation reached a usable welcome screen in 76.0 seconds and uninstall removed the registration and Start entry. Under the Microsoft S mode test policy, the installed update analyzed the fleet document and saved verified PDFs to the drive root and Documents. See the [release verification report](QA.md) for timings, evidence and open acceptance work. The bilingual policy is live on GitHub Pages. The Settings URL still needs a redirect.
 
 ## Files
 
@@ -61,7 +61,7 @@ $wack = "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.
 
 ## Manual Partner Center submission
 
-1. Approve the bilingual privacy draft and serve it at the app’s configured privacy address. Open the link from Settings and verify the public page shows the HujjaDesk policy. That URL returned HTTP 404 during this review.
+1. Configure https://getjotech.com/hujjadesk/privacy to serve or redirect to https://haymohsen.github.io/HujjaDesk/. Open the link from Settings and verify it reaches the published bilingual policy.
 2. Complete the clean-machine acceptance steps and retain the local WACK evidence. Check the package digest in SHA256SUMS.txt and confirm 1.0.2.0 remains eligible for this product.
 3. In your HujjaDesk product, use the MSIX submission route and select the file in Package for the Packages section. Keep your chosen pricing, trial, markets and publishing schedule.
 4. In Store listings, use the description, optional feature lines, search terms and release notes in Store/en and Store/ar. Add the matching PNGs and captions in numeric order. The 300×300 tile is optional listing artwork. The package carries the manifest icons.

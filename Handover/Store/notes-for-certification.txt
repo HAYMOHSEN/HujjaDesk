@@ -11,4 +11,4 @@ Test path (about 3 minutes):
 
 Capability: runFullTrust is required because HujjaDesk is a desktop (Win32) app packaged as MSIX. It does not use the network, camera, microphone or location. Analysis uses local files. PDF export also uses a temporary local HTML file. Browser and email links open externally when selected.
 
-Privacy policy: https://getjotech.com/hujjadesk/privacy
+Privacy policy: https://haymohsen.github.io/HujjaDesk/
