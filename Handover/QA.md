@@ -43,14 +43,29 @@ A fresh x64 guest installed Windows 11 Enterprise Evaluation from the official U
 
 For sideloading, the guest trusted a temporary public certificate in its machine Trusted People store. The signed copy had SHA-256 `9e87d418777314f82044270a37904283ff414f13f100374e2d07273baaafb27a`. Its application files, manifest and block map matched the unsigned Store candidate. Signing updated the content types and added the catalog and signature.
 
-| Guest check | Result | Observed behavior |
+| Original guest check | Result | Observed behavior |
 | --- | --- | --- |
 | Install | Pass | Add-AppxPackage registered Jotech.HujjaDesk 1.0.0.0 x64 for Reviewer. Windows reported Ok and development mode was off. |
 | Launch | Pass on retry | The first check timed out after 120 seconds and removed the package. After reinstalling the same file, Explorer activated the registered app ID. Windows recorded the packaged process launch. The HujjaDesk window responded and UI Automation found the Skip button on the welcome screen. |
 | Bundled sample | Pass | UI Automation dismissed onboarding, opened the sample, started the review and found its Export button. |
 | Uninstall | Pass | After the sample, the app closed cleanly and Remove-AppxPackage completed. Both registration and the Start entry disappeared. Before removal the package profile contained 74 files, including two session JSON files. The package profile and the checked HujjaDesk roaming and local data directories were all absent afterward. |
 
-The [guest event log](Evidence/clean-vm-lifecycle.jsonl) retains both attempts in order. The [guest screenshot](Evidence/clean-vm-launch.png) shows the installed app's welcome screen. The cause of the initial timeout was undetermined.
+The [guest event log](Evidence/clean-vm-lifecycle.jsonl) retains both attempts in order. The [guest screenshot](Evidence/clean-vm-launch.png) shows the installed app's welcome screen.
+
+## First launch on a second clean Windows installation, 4 December 2026
+
+**Pass on the first attempt.** At first sign-in on a fresh virtual disk, the standard Reviewer account had no HujjaDesk registration, package profile or running process. The same test-signed MSIX installed on Windows 11 Enterprise Evaluation build 26300.9457. The test sent one Explorer activation request and continued observing the same process beyond the original 120-second cutoff.
+
+| First observed after activation | Guest observation |
+| --- | --- |
+| 43.0 seconds | The packaged HujjaDesk process appeared. |
+| 120.4 seconds | The process was running. The test still found no main window. |
+| 128.5 seconds | The process had a responding window titled HujjaDesk. |
+| 130.8 seconds | Windows UI Automation found the visible, enabled Skip button on the welcome screen. |
+
+The original guest's shell recorded a successful activation at 11:21:04.997 UTC. Windows recorded creation of HujjaDesk.exe at 11:21:46.352 UTC, about 41 seconds later. The original test stopped watching at its deadline and removed the package. A virtual-disk controller reset also occurred during that launch interval. Its contribution to startup time is unknown. [Original Windows events](Evidence/first-launch-original-events.json) · [Original test log](Evidence/clean-vm-lifecycle.jsonl)
+
+The rerun reproduced the timeout and showed that the same activation reached the welcome screen 10.8 seconds beyond the original deadline. This verifies first-attempt opening in the clean guest. The exact delay on the original guest and typical startup time on physical hardware remain unmeasured. [Rerun timings and Windows events](Evidence/first-launch-rerun.jsonl) · [First-launch screenshot](Evidence/first-launch-welcome.png)
 
 ## Remaining acceptance work
 

@@ -1,0 +1,11 @@
+{"utc":"2026-12-04T13:57:33.2039228Z","step":"baseline","data":{"user":"Reviewer","build":"26300","admin":false,"priorProfile":false,"priorRegistration":false,"priorProcess":false,"edition":"EnterpriseEval","revision":9457}}
+{"utc":"2026-12-04T13:58:07.6109887Z","step":"install","data":{"status":"Ok","hash":"9E87D418777314F82044270A37904283FF414F13F100374E2D07273BAAAFB27A","package":"Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"}}
+{"utc":"2026-12-04T13:58:07.9117600Z","step":"activation","data":{"id":"Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk","attempt":1}}
+{"utc":"2026-12-04T13:58:50.6589473Z","step":"process","data":{"ids":[5492],"seconds":42.9737884}}
+{"utc":"2026-12-04T14:00:08.0951794Z","step":"deadline","data":{"seconds":120.4362599,"window":false,"process":true}}
+{"utc":"2026-12-04T14:00:16.2255795Z","step":"window","data":{"title":"HujjaDesk","seconds":128.5168347,"id":5492,"responding":true}}
+{"utc":"2026-12-04T14:00:18.4752356Z","step":"ready","data":{"seconds":130.8102984,"name":"Skip","id":5492,"window":"HujjaDesk"}}
+{"utc":"2026-12-04T14:00:18.4875304Z","step":"result","data":{"attempts":1,"windowObserved":true,"processObserved":true,"opened":true}}
+{"utc":"2026-12-04T14:00:24.1838661Z","step":"event","data":{"provider":"Microsoft-Windows-AppModel-Runtime","utc":"2026-12-04T13:58:49.8380543Z","message":"Created process 5492 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]","id":201}}
+{"utc":"2026-12-04T14:00:24.2246868Z","step":"event","data":{"provider":"Microsoft-Windows-AppModel-Runtime","utc":"2026-12-04T13:58:49.5745834Z","message":"Added process 5492 to Desktop AppX container ee352f72-f045-11f1-bfcc-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.","id":211}}
+{"utc":"2026-12-04T14:00:24.2351390Z","step":"event","data":{"provider":"Microsoft-Windows-AppModel-Runtime","utc":"2026-12-04T13:58:11.2655983Z","message":"Created Desktop AppX container {EE352F72-F045-11F1-BFCC-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.","id":210}}
