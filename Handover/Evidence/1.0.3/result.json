@@ -1,0 +1,10 @@
+{
+  "packageVersion": "1.0.3.0",
+  "sha256": "235DD84552BAB78700BB75C10BBD20B383DD828A4C9211252E1B0416202A7710",
+  "test": "Clicked Privacy policy in Settings of the executable extracted from the Store MSIX; inspected the resulting Edge tab using Windows UI Automation.",
+  "browser": "Microsoft Edge",
+  "addressBar": "https://haymohsen.github.io/HujjaDesk/",
+  "documentTitle": "HujjaDesk privacy | الخصوصية",
+  "englishHeading": "HujjaDesk privacy",
+  "arabicHeading": "خصوصية حُجّة دِسك"
+}

@@ -1,14 +1,14 @@
 # HujjaDesk release handover
 
-**PREPARATION COMPLETE — SUBMISSION BLOCKED**
+**STORE CANDIDATE — PARTNER CENTER DRAFT**
 
-HujjaDesk 1.0.2 improves how English and Arabic coaching handles citations and missing topics. On a fresh Windows 11 installation, its first activation reached a usable welcome screen in 76.0 seconds and uninstall removed the registration and Start entry. Under the Microsoft S mode test policy, the installed update analyzed the fleet document and saved verified PDFs to the drive root and Documents. See the [release verification report](QA.md) for timings, evidence and open acceptance work. The bilingual policy is live on GitHub Pages. The Settings URL still needs a redirect.
+HujjaDesk 1.0.3 opens the bilingual GitHub Pages policy from Settings. The Windows package test verified the full URL and both language headings in Microsoft Edge. The previous 1.0.2.0 candidate has the clean Windows install, launch, uninstall, S mode and WACK results. See the [release verification report](QA.md).
 
 ## Files
 
 | Path | Use |
 | --- | --- |
-| Package/HujjaDesk_1.0.2.0_x64.msix | Unsigned Store candidate, version 1.0.2.0 |
+| Package/HujjaDesk_1.0.3.0_x64.msix | Unsigned Store candidate, version 1.0.3.0 |
 | Local-test/HujjaDesk-Windows-x64.zip | Extract the whole ZIP to a writable folder and run HujjaDesk.exe for a portable smoke test |
 | HujjaDesk-source.zip | Updated source, lockfile, notices, sample files, regression tests and build scripts |
 | Store/en, Store/ar | Listing fields and captions for each language |
@@ -27,11 +27,11 @@ Extract the source archive to an empty directory. From Source on Windows x64, us
 .\scripts\build-windows.ps1
 ~~~
 
-The script runs dependency installation, unit and malformed-input tests, then builds dist/win-unpacked and dist/HujjaDesk_1.0.2.0_x64.msix. To test the resulting payload from Source, choose a fresh output directory:
+The script runs dependency installation, unit and malformed-input tests, then builds dist/win-unpacked and dist/HujjaDesk_1.0.3.0_x64.msix. To test the resulting payload from Source, choose a fresh output directory:
 
 ~~~powershell
 $kit = "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.0.26100.0\x64"
-& "$kit\makeappx.exe" unpack /p dist/HujjaDesk_1.0.2.0_x64.msix /d dist/verification
+& "$kit\makeappx.exe" unpack /p dist/HujjaDesk_1.0.3.0_x64.msix /d dist/verification
 node test/e2e/e2e.mjs dist/verification/app/HujjaDesk.exe
 node test/e2e/scaling.mjs dist/verification/app/HujjaDesk.exe
 node test/e2e/recovery.mjs dist/verification/app/HujjaDesk.exe
@@ -61,8 +61,8 @@ $wack = "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.
 
 ## Manual Partner Center submission
 
-1. Configure https://getjotech.com/hujjadesk/privacy to serve or redirect to https://haymohsen.github.io/HujjaDesk/. Open the link from Settings and verify it reaches the published bilingual policy.
-2. Complete the clean-machine acceptance steps and retain the local WACK evidence. Check the package digest in SHA256SUMS.txt and confirm 1.0.2.0 remains eligible for this product.
+1. Use https://haymohsen.github.io/HujjaDesk/ for the public policy. This matches the tested Settings link.
+2. Complete the clean-machine acceptance steps and retain the local WACK evidence. Check the package digest in SHA256SUMS.txt and confirm 1.0.3.0 remains eligible for this product.
 3. In your HujjaDesk product, use the MSIX submission route and select the file in Package for the Packages section. Keep your chosen pricing, trial, markets and publishing schedule.
 4. In Store listings, use the description, optional feature lines, search terms and release notes in Store/en and Store/ar. Add the matching PNGs and captions in numeric order. The 300×300 tile is optional listing artwork. The package carries the manifest icons.
 5. In Properties, enter the approved privacy URL and the owner-confirmed support email haymohsen@gmail.com. Review accessibility and age-rating answers. Paste the restricted-capability explanation and reviewer walkthrough from Store into their respective fields. Review and submit when you choose.

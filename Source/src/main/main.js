@@ -19,7 +19,7 @@ const { PERSONAS, PERSONA_ORDER, PILLARS } = require('../core/engine/rules');
 const { SUPPORTED, LEGACY, LIMITS, extOf } = require('../core/extract/formats');
 
 const APP_ID = 'com.jotech.hujjadesk';
-const PRIVACY_URL = 'https://getjotech.com/hujjadesk/privacy';
+const PRIVACY_URL = 'https://haymohsen.github.io/HujjaDesk/';
 const EXTERNAL = {
   privacy: PRIVACY_URL,
   website: 'https://getjotech.com',

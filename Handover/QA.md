@@ -1,8 +1,14 @@
 # Release verification, 4 December 2026
 
-**PREPARATION COMPLETE — SUBMISSION BLOCKED**
+**STORE CANDIDATE — PARTNER CENTER DRAFT**
 
-## Current candidate 1.0.2.0
+## Current candidate 1.0.3.0
+
+**Privacy link verified.** On Windows, the tester launched HujjaDesk.exe extracted from the rebuilt Store MSIX with an isolated profile, opened Settings and clicked Privacy policy. The normal Windows URL handler opened Microsoft Edge. The address bar showed https://haymohsen.github.io/HujjaDesk/ and the loaded page contained the English and Arabic policy headings. [Browser result and package digest](Evidence/1.0.3/result.json) · [Settings screen](Evidence/1.0.3/settings.png)
+
+All 65 unit tests passed. Store checks reported zero failures and zero warnings. The clean-machine lifecycle, S mode PDF exports and full WACK run below apply to 1.0.2.0. Those checks have not been repeated on 1.0.3.0. [Unit results](Evidence/1.0.3/unit.log) · [Store checks](Evidence/1.0.3/store-check.log)
+
+## Previous candidate 1.0.2.0
 
 **Decision on 4 December 2026.** The Windows x64 candidate passed the full local certification run. Partner Center lists the verified [public bilingual privacy policy](https://haymohsen.github.io/HujjaDesk/). The Settings link in 1.0.2.0 still returns HTTP 404 at https://getjotech.com/hujjadesk/privacy. That address needs to serve or redirect to the policy before release.
 
@@ -214,7 +220,7 @@ The rerun reproduced the timeout and showed that the same activation reached the
 
 ## Remaining acceptance work
 
-- GitHub Pages hosts the bilingual policy. Verify the app’s getjotech.com Settings link after configuring its redirect.
+- Version 1.0.3.0 resolved the Settings link issue and uses the published GitHub Pages policy.
 - The clean Windows 11 run covered the lifecycle and one bundled sample. The extended installed-app workflow checklist in START_HERE.md, the declared Windows 10 minimum and an upgrade from a prior release (if one exists) remain open.
 - A live Narrator listening session, real multi-monitor DPI changes, forced Windows contrast themes and system-level power-loss recovery were not exercised. No formal accessibility or crash-recovery certification is claimed.
 - The final package remains unsigned for Store delivery. Raw machine-wide WACK inventory stays local. The handover includes only HujjaDesk test results.
