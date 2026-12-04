@@ -2,7 +2,7 @@
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
-HujjaDesk 1.0.0 is an English and Arabic desktop rehearsal app. The x64 MSIX is in Package. The application, both language listings, screenshots and local verification evidence are here. The supplied identity is confirmed. Resolve the privacy URL and installed-package checks below before uploading.
+HujjaDesk 1.0.0 is an English and Arabic desktop rehearsal app. The x64 MSIX is in Package. The application, both language listings, screenshots and local verification evidence are here. The supplied identity is confirmed. Clean Windows 11 installation, launch on retry, a bundled sample and uninstall passed on 4 December 2026. See [the readiness report](QA.md) for the first launch timeout and remaining acceptance checks. The owner is handling privacy-policy hosting.
 
 ## Files
 

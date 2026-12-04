@@ -1,4 +1,4 @@
-# Release verification, 3 December 2026
+# Release verification, 4 December 2026
 
 **PREPARATION COMPLETE — SUBMISSION BLOCKED**
 
@@ -37,26 +37,25 @@ The baseline suite assumed the OS used English. The final harness sets an Englis
 
 The exact final MSIX completed the local Centennial workflow in WACK 10.0.28000.2957 with overall PASS, 23 passing tests and one optional failure. The optional Blocked executables test detected CreateProcessW and executable-name strings in Electron, Chromium resources, graphics libraries and app.asar. Source inspection identified the fixed document-reader utility process and external browser or email links. No application code invoking a command interpreter was found. Keep the finding for reviewer questions. Evidence/final-wack-results.xml retains the complete requirements section.
 
-## Clean Windows VM verification, 3 December 2026
+## Clean Windows VM verification, 4 December 2026
 
-The owner completed Microsoft evaluation registration. The official US English x64 Windows 11 Enterprise Evaluation ISO (build 26300.9457, 8,225,329,152 bytes) downloaded successfully. Its SHA-256 matched Microsoft's published value, BC3F24086EBADC94489066B5AD78089E2CF5C3491E90E790BB81A2B199C10E38. [Microsoft evaluation media](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise) · [Microsoft verification values](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/verify-the-authenticity-of-a-windows-11-enterprise-evaluation-iso-file)
+A fresh x64 guest installed Windows 11 Enterprise Evaluation from the official US English ISO. Its SHA-256 matched Microsoft's published value, `BC3F24086EBADC94489066B5AD78089E2CF5C3491E90E790BB81A2B199C10E38`. The guest reported build 26300.9457. VirtualBox 7.2.22 provided two vCPUs, 6 GiB of RAM, an 80 GiB virtual disk, Secure Boot and TPM 2.0. The test ran as the standard local Reviewer user with no Node.js executable on PATH. [Microsoft evaluation media](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise) · [Microsoft verification values](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/verify-the-authenticity-of-a-windows-11-enterprise-evaluation-iso-file)
 
-The disposable VirtualBox 7.2.22 guest uses two vCPUs, 6 GiB RAM, an 80 GiB dynamic disk, UEFI Secure Boot and TPM 2.0. Windows Setup booted after applying the guest-specific ExitOptimizationEnabled setting and reached at least 51%. VirtualBox subsequently saved the execution state. Host free physical memory measured 2.74 GiB and free virtual memory 4.75 GiB while the guest was saved. [VirtualBox firmware issue](https://github.com/VirtualBox/virtualbox/issues/643)
+For sideloading, the guest trusted a temporary public certificate in its machine Trusted People store. The signed copy had SHA-256 `9e87d418777314f82044270a37904283ff414f13f100374e2d07273baaafb27a`. Its application files, manifest and block map matched the unsigned Store candidate. Signing updated the content types and added the catalog and signature.
 
-A separate local test copy was signed with the confirmed publisher subject. Its SHA-256 is 9e87d418777314f82044270a37904283ff414f13f100374e2d07273baaafb27a. Entry comparison found identical application payloads, manifest and block map. Signing updated the content types and added a code integrity catalog and package signature. The temporary non-exportable private key was deleted after signing. The public certificate and signed copy are staged for guest testing. The test certificate is valid for seven days from generation.
+| Guest check | Result | Observed behavior |
+| --- | --- | --- |
+| Install | Pass | Add-AppxPackage registered Jotech.HujjaDesk 1.0.0.0 x64 for Reviewer. Windows reported Ok and development mode was off. |
+| Launch | Pass on retry | The first check timed out after 120 seconds and removed the package. After reinstalling the same file, Explorer activated the registered app ID. Windows recorded the packaged process launch. The HujjaDesk window responded and UI Automation found the Skip button on the welcome screen. |
+| Bundled sample | Pass | UI Automation dismissed onboarding, opened the sample, started the review and found its Export button. |
+| Uninstall | Pass | After the sample, the app closed cleanly and Remove-AppxPackage completed. Both registration and the Start entry disappeared. Before removal the package profile contained 74 files, including two session JSON files. The package profile and the checked HujjaDesk roaming and local data directories were all absent afterward. |
 
-| Guest check | Result |
-| --- | --- |
-| Install the test-signed copy of the final MSIX | Not run. Windows Setup is checkpointed before the guest desktop and MSIX deployment. |
-| Launch from Start under a normal guest user | Not run. No installed guest instance was available. |
-| Uninstall and inspect remaining user data | Not run. No guest installation was available to remove. |
-
-The earlier development registration and Start-menu activation remain recorded above. Resume the saved guest when host memory is available, finish Windows Setup and collect the guest lifecycle results. The acceptance steps are in START_HERE.md.
+The [guest event log](Evidence/clean-vm-lifecycle.jsonl) retains both attempts in order. The [guest screenshot](Evidence/clean-vm-launch.png) shows the installed app's welcome screen. The cause of the initial timeout was undetermined.
 
 ## Remaining acceptance work
 
 - The owner is handling privacy-policy hosting. The previous URL check returned HTTP 404. Verify the public page after hosting.
-- Validate a test-signed copy on a clean Windows device without Node or development tools. Check installation, launch, core workflows, uninstall and residual data. An installed upgrade needs a prior released version if one exists. The declared Windows 10 minimum was not exercised here.
+- The clean Windows 11 run covered the lifecycle and one bundled sample. The extended installed-app workflow checklist in START_HERE.md, the declared Windows 10 minimum and an upgrade from a prior release (if one exists) remain open.
 - A live Narrator listening session, real multi-monitor DPI changes, forced Windows contrast themes and system-level power-loss recovery were not exercised. No formal accessibility or crash-recovery certification is claimed.
 - The final package remains unsigned for Store delivery. Raw machine-wide WACK inventory stays local. The handover includes only HujjaDesk test results.
 
