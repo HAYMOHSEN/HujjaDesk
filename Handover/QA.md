@@ -80,7 +80,7 @@ WACK tested the signed copy with SHA-256 `121609eff1dec04004d8e0f2c1a0d02280adeb
 
 ### Submission decision for the optional Blocked executables finding
 
-**No application, manifest or package change is warranted for this finding.** Microsoft classifies Desktop Bridge test 4.2 as informational for Store onboarding. It targets a Windows 10 S compatibility issue where an app depends on launching an executable outside its package. The optimized MSIX passed all 13 required checks. Partner Center still reviews the submission and the declared `runFullTrust` capability. Windows S mode compatibility has not been tested. [Microsoft’s Desktop Bridge test guidance, section 4.2](https://learn.microsoft.com/en-us/windows/uwp/debug-test-perf/windows-desktop-bridge-app-tests) · [Microsoft’s full-trust capability guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/app-capability-declarations)
+**No application, manifest or package change is warranted for this finding.** Microsoft classifies Desktop Bridge test 4.2 as informational for Store onboarding. It targets a Windows 10 S compatibility issue where an app depends on launching an executable outside its package. The optimized MSIX passed all 13 required checks. Partner Center still reviews the submission and the declared `runFullTrust` capability. The enforced S mode workflow test below covers document analysis and PDF export. [Microsoft’s Desktop Bridge test guidance, section 4.2](https://learn.microsoft.com/en-us/windows/uwp/debug-test-perf/windows-desktop-bridge-app-tests) · [Microsoft’s full-trust capability guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/app-capability-declarations)
 
 | WACK match | Evidence from the optimized Store candidate |
 | --- | --- |
@@ -89,6 +89,22 @@ WACK tested the signed copy with SHA-256 `121609eff1dec04004d8e0f2c1a0d02280adeb
 | `cmd` and `ReG` in app.asar | The packaged PDF.js code uses `cmd` for undo/edit operations and PDF parsing. The exact mixed-case bytes `ReG` occur in the compressed IBM Plex Sans Arabic semibold font. WACK gives archive-level names without byte offsets, so these are corroborating matches. |
 
 The packaged main, preload and worker scripts matched the reviewed source byte for byte. For document analysis, Electron starts the bundled `src/worker/analysis-worker.js` using a fixed path and sends document inputs as a message. User actions can open two fixed HTTPS destinations or a fixed support email in the registered Windows handler, open the app’s log directory, or reveal a report the app exported. The review found no command-interpreter invocation, user-supplied command, or dependency on a separately installed executable for analysis or export. The existing capability justification covers the desktop process and local document reader. Clean Windows 11 sample and packaged export results are recorded above. [Individual WACK matches](Evidence/optimized-wack-results.xml) · [Capability justification](Store/runfulltrust-justification.txt)
+
+## Document analysis and PDF export under S mode restrictions
+
+**Document analysis passed. PDF export passed to Documents and failed when saving directly to a drive root.** The test used the installed app, its standard file dialogs and the standard Reviewer account. [Guest evidence and package hashes](Evidence/s-mode-workflow.json)
+
+| Check | Observed result |
+| --- | --- |
+| Enforcement | A fresh Windows 11 Enterprise Evaluation x64 guest, build 26300, loaded Microsoft’s enforced S mode test policy. Code Integrity event 3099 reported success and the SHA-256 matched the downloaded policy. System Information reported enforcement for both App Control and user-mode App Control. |
+| Launch | At first Windows sign-in the app window stayed blank and the app logged an unresponsive renderer. After a normal reboot with the same policy, HujjaDesk displayed onboarding and accepted input. |
+| Document analysis | Reviewer chose the fictional fleet electrification board paper through the Open dialog. HujjaDesk read six DOCX sections, generated 12 questions and displayed a readiness estimate of 47/100. [Guest review screen](Evidence/s-mode-document-analysis.png) |
+| PDF to drive root | Selecting `R:\defense.pdf` produced an error. The app logged `EPERM` while attempting to create the existing drive root. The export writer calls recursive `mkdir` on the destination’s parent. The captured Code Integrity log contained no HujjaDesk denial. |
+| PDF to Documents | The same review exported successfully to the default Documents folder. An independent PDF reader opened the 112,184-byte file. All five A4 pages rendered and contained text. The figures index included 18% and $410,000, both verified against the input DOCX. [Exported defense kit](Evidence/s-mode-defense-kit.pdf) |
+
+The production candidate kept its original publisher and SHA-256. For this pre-submission test, a separate copy used Microsoft’s supplied Appx test publisher and signer. All 33 application and asset entries matched the candidate byte for byte, and the manifest differed only in its publisher. This establishes the observed workflows under Microsoft’s enforced test policy. A retail S mode device using a Store-signed package remains untested. [Microsoft’s S mode test procedure](https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-test-windows-s)
+
+The drive-root save is an open application defect. A follow-up should handle an existing root directory and retest a drive root and a normal folder with the installed MSIX.
 
 ## Previous MSIX on a clean Windows VM, 4 December 2026
 
