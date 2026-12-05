@@ -1,0 +1,72 @@
+appId: com.jotech.hujjadesk
+productName: HujjaDesk
+copyright: Copyright © 2026 Jotech
+directories:
+  output: dist
+  buildResources: build
+
+beforePack: ./scripts/bundle-renderer.cjs
+
+# Only what the app needs at run time.
+files:
+  - package.json
+  - src/**/*
+  - "!src/renderer/js/**/*"
+  - from: dist/bundled-renderer
+    to: src/renderer/js
+    filter: [app.js]
+  - "!src/**/*.map"
+  - "!**/*.md"
+  - "!**/*.d.ts"
+  - "!**/*.d.mts"
+  - "!node_modules/@napi-rs/**"            # optional pdf.js canvas (rendering only; not used)
+  - "!node_modules/pdfjs-dist/build/**"
+  - "!node_modules/pdfjs-dist/web/**"
+  - "!node_modules/pdfjs-dist/image_decoders/**"
+  - "!node_modules/pdfjs-dist/cmaps/**"
+  - "!node_modules/pdfjs-dist/standard_fonts/**"
+  - "!node_modules/pdfjs-dist/iccs/**"
+  - "!node_modules/pdfjs-dist/wasm/**"
+  - "!node_modules/pdfjs-dist/types/**"
+  - "!node_modules/pdfjs-dist/legacy/web/**"
+  - "!node_modules/pdfjs-dist/legacy/image_decoders/**"
+  - "!node_modules/pdfjs-dist/legacy/build/*.map"
+  - "!node_modules/pdfjs-dist/legacy/build/*.min.mjs"
+  - "!node_modules/pdfjs-dist/legacy/build/pdf.sandbox*"
+  - "!node_modules/pdfjs-dist/legacy/build/pdf.renderer*"
+
+asar: true
+extraResources:
+  - from: samples
+    to: samples
+compression: normal
+electronLanguages: [en-US, ar]
+
+win:
+  icon: build/icon.ico
+  executableName: HujjaDesk
+  legalTrademarks: HujjaDesk
+  target:
+    - target: appx
+      arch: [x64]
+
+appx:
+  # ---- values that must match Partner Center › Product identity ----
+  identityName: Jotech.HujjaDesk               # Owner-confirmed Partner Center product identity
+  publisher: CN=73B709AB-BF94-4318-AE43-BAAA136F59D9
+  publisherDisplayName: Jotech
+  # -------------------------------------------------------------------
+  displayName: HujjaDesk
+  applicationId: HujjaDesk
+  backgroundColor: transparent
+  showNameOnTiles: false
+  languages: [en-US, ar]
+  addAutoLaunchExtension: false
+  minVersion: 10.0.17763.0
+  maxVersionTested: 10.0.26100.0
+  artifactName: HujjaDesk_${version}.0_x64.${ext}
+
+linux:
+  target: dir
+  icon: build/icon.png
+  category: Office

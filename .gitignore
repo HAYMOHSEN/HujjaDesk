@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.msix
+*.pfx
+*.p12
+*.pem
+.env
+test/e2e/last-run.json

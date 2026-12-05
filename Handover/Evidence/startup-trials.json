@@ -1,0 +1,878 @@
+{
+  "A1": [
+    {
+      "utc": "2026-12-04T15:06:32.3622833Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 140.1,
+        "build": "26300",
+        "trial": "A1",
+        "edition": "EnterpriseEval",
+        "variant": "before",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:07:22.0095032Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "09788C9F4FD36E73AB0D0985F47891DA9E69C643DEFD51DE38AFA8FD9D45A04E",
+        "package": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:07:22.2323901Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T15:07:57.4310223Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          7516
+        ],
+        "seconds": 35.3625478
+      }
+    },
+    {
+      "utc": "2026-12-04T15:08:09.3614435Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 47.168832599999995,
+        "id": 7516,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:08:12.1355289Z",
+      "step": "ready",
+      "data": {
+        "seconds": 50.0896639,
+        "name": "Skip",
+        "id": 7516,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:08:12.1402809Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:08:18.5114318Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:07:57.0986921Z",
+        "message": "Created process 7516 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]",
+        "id": 201
+      }
+    },
+    {
+      "utc": "2026-12-04T15:08:18.5233537Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:07:57.0932409Z",
+        "message": "Added process 7516 to Desktop AppX container c56ebb2a-eff3-11f1-a954-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 211
+      }
+    },
+    {
+      "utc": "2026-12-04T15:08:18.579814Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:07:25.1763679Z",
+        "message": "Created Desktop AppX container {C56EBB2A-EFF3-11F1-A954-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 210
+      }
+    },
+    {
+      "utc": "2026-12-04T15:08:19.0058743Z",
+      "step": "complete",
+      "data": {}
+    }
+  ],
+  "A2": [
+    {
+      "utc": "2026-12-04T15:12:59.4184507Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 142.3,
+        "build": "26300",
+        "trial": "A2",
+        "edition": "EnterpriseEval",
+        "variant": "before",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:13:28.8842729Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "09788C9F4FD36E73AB0D0985F47891DA9E69C643DEFD51DE38AFA8FD9D45A04E",
+        "package": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:13:29.0696504Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:03.5822208Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          5552
+        ],
+        "seconds": 34.6860204
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:14.9783493Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 45.8484871,
+        "id": 5552,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:17.4058276Z",
+      "step": "ready",
+      "data": {
+        "seconds": 48.492674699999995,
+        "name": "Skip",
+        "id": 5552,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:17.4144982Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:23.1453694Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:14:03.200224Z",
+        "message": "Created process 5552 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]",
+        "id": 201
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:23.1525411Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:14:03.1919016Z",
+        "message": "Added process 5552 to Desktop AppX container a9a76e30-eff4-11f1-a954-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 211
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:23.19075Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:13:31.1833707Z",
+        "message": "Created Desktop AppX container {A9A76E30-EFF4-11F1-A954-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 210
+      }
+    },
+    {
+      "utc": "2026-12-04T15:14:23.6845856Z",
+      "step": "complete",
+      "data": {}
+    }
+  ],
+  "B1": [
+    {
+      "utc": "2026-12-04T14:58:13.1884534Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 153.7,
+        "build": "26300",
+        "trial": "B1",
+        "edition": "EnterpriseEval",
+        "variant": "after",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T14:58:31.4054471Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "596982291D47290DC893ACF79B39BCDFA6BD878D51D8DA608E5A2C4EE6CC3EC8",
+        "package": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T14:58:31.7070044Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T14:59:09.4200895Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          5476
+        ],
+        "seconds": 37.686074
+      }
+    },
+    {
+      "utc": "2026-12-04T14:59:44.1241121Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 72.53788399999999,
+        "id": 5476,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T14:59:46.9791033Z",
+      "step": "ready",
+      "data": {
+        "seconds": 75.5201927,
+        "name": "Skip",
+        "id": 5476,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T14:59:46.9842069Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T14:59:56.4229047Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T14:59:08.5539474Z",
+        "message": "Created process 5476 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]",
+        "id": 201
+      }
+    },
+    {
+      "utc": "2026-12-04T14:59:56.4498855Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T14:59:08.5476937Z",
+        "message": "Added process 5476 to Desktop AppX container a1c25316-eff2-11f1-a954-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 211
+      }
+    },
+    {
+      "utc": "2026-12-04T14:59:56.6332491Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T14:58:33.8419278Z",
+        "message": "Created Desktop AppX container {A1C25316-EFF2-11F1-A954-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 210
+      }
+    },
+    {
+      "utc": "2026-12-04T15:00:00.5493769Z",
+      "step": "sample",
+      "data": {
+        "reviewControl": "Export"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:00:24.7091057Z",
+      "step": "uninstall",
+      "data": {
+        "registered": false,
+        "startEntry": false,
+        "remaining": [
+          "C:\\Users\\Reviewer\\AppData\\Local\\Packages\\Jotech.HujjaDesk_7ftfft0yzbp2p"
+        ]
+      }
+    },
+    {
+      "utc": "2026-12-04T15:00:24.8149384Z",
+      "step": "error",
+      "data": {
+        "line": 97,
+        "message": "Incomplete uninstall"
+      }
+    }
+  ],
+  "C1": [
+    {
+      "utc": "2026-12-04T15:18:39.6072679Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 132.1,
+        "build": "26300",
+        "trial": "C1",
+        "edition": "EnterpriseEval",
+        "variant": "foreground",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:19:06.1502757Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "121609EFF1DEC04004D8E0F2C1A0D02280ADEBFFD7189C570ABB3E91545FC957",
+        "package": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:19:06.4726516Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T15:19:43.8529732Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          960
+        ],
+        "seconds": 37.6260249
+      }
+    },
+    {
+      "utc": "2026-12-04T15:19:47.4808723Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 40.9424521,
+        "id": 960,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:19:56.3304209Z",
+      "step": "ready",
+      "data": {
+        "seconds": 50.1241032,
+        "name": "Skip",
+        "id": 960,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:19:56.3325804Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:20:03.5588133Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:19:43.4373598Z",
+        "message": "Created process 960 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]",
+        "id": 201
+      }
+    },
+    {
+      "utc": "2026-12-04T15:20:03.5890225Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:19:43.4324931Z",
+        "message": "Added process 960 to Desktop AppX container 8f212831-eff5-11f1-a954-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 211
+      }
+    },
+    {
+      "utc": "2026-12-04T15:20:03.624961Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:19:09.1005184Z",
+        "message": "Created Desktop AppX container {8F212831-EFF5-11F1-A954-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 210
+      }
+    },
+    {
+      "utc": "2026-12-04T15:20:07.4181215Z",
+      "step": "sample",
+      "data": {
+        "reviewControl": "Export"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:20:37.2873259Z",
+      "step": "uninstall",
+      "data": {
+        "registered": false,
+        "startEntry": false,
+        "remaining": []
+      }
+    },
+    {
+      "utc": "2026-12-04T15:20:37.2933584Z",
+      "step": "complete",
+      "data": {}
+    }
+  ],
+  "C2": [
+    {
+      "utc": "2026-12-04T15:28:53.5645342Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 126.3,
+        "build": "26300",
+        "trial": "C2",
+        "edition": "EnterpriseEval",
+        "variant": "foreground",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:29:10.9500221Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "121609EFF1DEC04004D8E0F2C1A0D02280ADEBFFD7189C570ABB3E91545FC957",
+        "package": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:29:11.26104Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T15:29:46.3834914Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          1288
+        ],
+        "seconds": 35.387117599999996
+      }
+    },
+    {
+      "utc": "2026-12-04T15:29:47.9790022Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 37.004255,
+        "id": 1288,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:29:58.5265758Z",
+      "step": "ready",
+      "data": {
+        "seconds": 47.5451803,
+        "name": "Skip",
+        "id": 1288,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:29:58.5933617Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:30:04.1059959Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:29:44.9387033Z",
+        "message": "Created process 1288 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]",
+        "id": 201
+      }
+    },
+    {
+      "utc": "2026-12-04T15:30:04.1341118Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:29:44.9191239Z",
+        "message": "Added process 1288 to Desktop AppX container 6f5adf73-eff6-11f1-a954-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 211
+      }
+    },
+    {
+      "utc": "2026-12-04T15:30:04.1538184Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:29:13.5736793Z",
+        "message": "Created Desktop AppX container {6F5ADF73-EFF6-11F1-A954-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 210
+      }
+    },
+    {
+      "utc": "2026-12-04T15:30:07.2466024Z",
+      "step": "sample",
+      "data": {
+        "reviewControl": "Export"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:30:33.6466149Z",
+      "step": "uninstall",
+      "data": {
+        "registered": false,
+        "startEntry": false,
+        "remaining": [
+          {
+            "path": "C:\\Users\\Reviewer\\AppData\\Local\\Packages\\Jotech.HujjaDesk_7ftfft0yzbp2p",
+            "sessionFiles": 0,
+            "files": 6
+          }
+        ]
+      }
+    },
+    {
+      "utc": "2026-12-04T15:30:33.6674164Z",
+      "step": "complete",
+      "data": {}
+    }
+  ],
+  "D1": [
+    {
+      "utc": "2026-12-04T15:36:46.364576Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 130.7,
+        "build": "26300",
+        "trial": "D1",
+        "edition": "EnterpriseEval",
+        "variant": "route",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:37:09.8207736Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "4F87A20DDA9B85598EA1398834A61DC04DC53EE5B0E2BD9AE3C7E93986762CB7",
+        "package": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:37:10.0354376Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T15:37:50.0796835Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          3928
+        ],
+        "seconds": 40.2436515
+      }
+    },
+    {
+      "utc": "2026-12-04T15:37:52.8969483Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 42.9136366,
+        "id": 3928,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:04.1335421Z",
+      "step": "ready",
+      "data": {
+        "seconds": 54.2838583,
+        "name": "Skip",
+        "id": 3928,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:04.164232Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:05.7290405Z",
+      "step": "processIdentity",
+      "data": {
+        "fullName": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p",
+        "status": 0
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:13.1005971Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:37:13.130566Z",
+        "message": "Created process 644 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]",
+        "id": 201
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:13.1174788Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:37:13.1237589Z",
+        "message": "Added process 644 to Desktop AppX container c9ae04dc-eff7-11f1-a954-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 211
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:13.1601852Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T15:37:12.3129737Z",
+        "message": "Created Desktop AppX container {C9AE04DC-EFF7-11F1-A954-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 210
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:16.9391602Z",
+      "step": "sample",
+      "data": {
+        "reviewControl": "Export"
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:50.4939471Z",
+      "step": "uninstall",
+      "data": {
+        "registered": false,
+        "startEntry": false,
+        "remaining": []
+      }
+    },
+    {
+      "utc": "2026-12-04T15:38:50.5000412Z",
+      "step": "complete",
+      "data": {}
+    }
+  ],
+  "fresh-OOBE": [
+    {
+      "utc": "2026-12-04T16:07:49.8865741Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 233.3,
+        "build": "26300",
+        "trial": "fresh-OOBE",
+        "edition": "EnterpriseEval",
+        "variant": "foreground",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T16:08:12.8797390Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "121609EFF1DEC04004D8E0F2C1A0D02280ADEBFFD7189C570ABB3E91545FC957",
+        "package": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T16:08:13.2314963Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T16:09:15.8793418Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          1048
+        ],
+        "seconds": 62.969479799999995
+      }
+    },
+    {
+      "utc": "2026-12-04T16:09:18.1453712Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 65.1761499,
+        "id": 1048,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T16:09:29.4976767Z",
+      "step": "ready",
+      "data": {
+        "seconds": 76.5786239,
+        "name": "Skip",
+        "id": 1048,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T16:09:29.5033832Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T16:10:08.8407422Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T16:09:15.3514232Z",
+        "message": "Created process 1048 for application Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk in package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p. [LaunchProcess]",
+        "id": 201
+      }
+    },
+    {
+      "utc": "2026-12-04T16:10:08.8516056Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T16:09:15.3349823Z",
+        "message": "Added process 1048 to Desktop AppX container 3d844824-f058-11f1-b3ec-080027363d3b for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 211
+      }
+    },
+    {
+      "utc": "2026-12-04T16:10:08.8837034Z",
+      "step": "event",
+      "data": {
+        "provider": "Microsoft-Windows-AppModel-Runtime",
+        "utc": "2026-12-04T16:08:17.7893899Z",
+        "message": "Created Desktop AppX container {3D844824-F058-11F1-B3EC-080027363D3B} for package Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p.",
+        "id": 210
+      }
+    },
+    {
+      "utc": "2026-12-04T16:10:12.7390925Z",
+      "step": "sample",
+      "data": {
+        "reviewControl": "Export"
+      }
+    },
+    {
+      "utc": "2026-12-04T16:10:30.8421826Z",
+      "step": "uninstall",
+      "data": {
+        "registered": false,
+        "startEntry": false,
+        "remaining": []
+      }
+    },
+    {
+      "utc": "2026-12-04T16:10:30.8479900Z",
+      "step": "complete",
+      "data": {}
+    }
+  ]
+}

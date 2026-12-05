@@ -1,0 +1,1 @@
+Windows x64 desktop. The package declares Windows 10 build 17763 or later. Includes the desktop runtime.

@@ -1,0 +1,145 @@
+{
+  "storeSHA256": "7937884b02304c97b5676bc275e5b19e3e3e0bd66d06b2ffbaf8bd722147640b",
+  "testSetup": "New blank system disk, official Windows 11 Enterprise Evaluation media, first desktop sign-in",
+  "firstLaunchMilestone": "Responding application window plus a visible, enabled onboarding Skip button",
+  "events": [
+    {
+      "utc": "2026-12-04T19:51:57.8944659Z",
+      "step": "baseline",
+      "data": {
+        "priorRegistration": false,
+        "priorProfile": false,
+        "shellAgeSeconds": 210.3,
+        "build": "26300",
+        "trial": "1.0.2-clean",
+        "edition": "EnterpriseEval",
+        "variant": "foreground",
+        "revision": 9457,
+        "admin": false,
+        "priorProcess": false,
+        "user": "Reviewer"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:52:28.6559145Z",
+      "step": "install",
+      "data": {
+        "status": "Ok",
+        "hash": "813500EDDFF2284A1A6F1023C55697F235CD6FB78D004A5F64480D7222AC0C16",
+        "package": "Jotech.HujjaDesk_1.0.2.0_x64__7ftfft0yzbp2p"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:52:28.9912645Z",
+      "step": "activation",
+      "data": {
+        "id": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+        "attempt": 1
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:29.1698584Z",
+      "step": "process",
+      "data": {
+        "ids": [
+          2532
+        ],
+        "seconds": 60.463975
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:35.0538182Z",
+      "step": "window",
+      "data": {
+        "title": "HujjaDesk",
+        "seconds": 66.1184828,
+        "id": 2532,
+        "responding": true
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:44.7521793Z",
+      "step": "ready",
+      "data": {
+        "seconds": 75.99997139999999,
+        "name": "Skip",
+        "id": 2532,
+        "window": "HujjaDesk"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:44.8486586Z",
+      "step": "result",
+      "data": {
+        "attempts": 1,
+        "windowObserved": true,
+        "processObserved": true,
+        "opened": true
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:47.5511954Z",
+      "step": "child",
+      "data": {
+        "created": "2026-12-04T19:53:28.7467800Z",
+        "id": 2532,
+        "role": "browser"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:47.6253873Z",
+      "step": "child",
+      "data": {
+        "created": "2026-12-04T19:53:34.0693530Z",
+        "id": 4072,
+        "role": "gpu-process"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:47.6517468Z",
+      "step": "child",
+      "data": {
+        "created": "2026-12-04T19:53:34.1294560Z",
+        "id": 8704,
+        "role": "utility"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:47.7230110Z",
+      "step": "child",
+      "data": {
+        "created": "2026-12-04T19:53:34.3601170Z",
+        "id": 8736,
+        "role": "renderer"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:53:47.8055512Z",
+      "step": "appLog",
+      "data": [
+        "2026-12-04T19:53:33.196Z INFO  start {\"version\":\"1.0.2\",\"electron\":\"45.5.0\",\"packaged\":true}"
+      ]
+    },
+    {
+      "utc": "2026-12-04T19:54:02.0840250Z",
+      "step": "sample",
+      "data": {
+        "reviewControl": "Export"
+      }
+    },
+    {
+      "utc": "2026-12-04T19:55:01.3714929Z",
+      "step": "uninstall",
+      "data": {
+        "registered": false,
+        "startEntry": false,
+        "remaining": []
+      }
+    },
+    {
+      "utc": "2026-12-04T19:55:01.3782379Z",
+      "step": "complete",
+      "data": {}
+    }
+  ]
+}

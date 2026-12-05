@@ -1,0 +1,201 @@
+{
+  "at": "2026-12-04T15:23:38.676Z",
+  "binary": "C:\\Users\\User\\Downloads\\HujjaDesk-1.0.0-StoreReady\\HujjaDesk\\Build\\startup-perf\\foreground-unpacked\\app\\HujjaDesk.exe",
+  "results": [
+    {
+      "name": "first run shows onboarding; finishing it is remembered",
+      "ok": true,
+      "ms": 4131
+    },
+    {
+      "name": "renderer is sandboxed and offline: no Node, network blocked, popups denied",
+      "ok": true,
+      "ms": 1278
+    },
+    {
+      "name": "“Try a sample” loads the bundled sample deck and reviews it",
+      "ok": true,
+      "ms": 2373
+    },
+    {
+      "name": "home: start is disabled until a file is chosen; choosing a file shows it",
+      "ok": true,
+      "ms": 1287
+    },
+    {
+      "name": "full review of an English pitch as investors",
+      "ok": true,
+      "ms": 2560
+    },
+    {
+      "name": "selecting questions, writing an answer (autosaved), setting status and progress",
+      "ok": true,
+      "ms": 1409
+    },
+    {
+      "name": "keyboard navigation in the question list",
+      "ok": true,
+      "ms": 68
+    },
+    {
+      "name": "dismiss and restore a question; filters and search",
+      "ok": true,
+      "ms": 549
+    },
+    {
+      "name": "add and delete your own question",
+      "ok": true,
+      "ms": 1155
+    },
+    {
+      "name": "coverage, figures and document tabs",
+      "ok": true,
+      "ms": 1347
+    },
+    {
+      "name": "rehearsal: timer runs, pauses and resets; framework reveal; marking advances",
+      "ok": true,
+      "ms": 4571
+    },
+    {
+      "name": "rehearsal: short timer reaches time-up and counts over time",
+      "ok": true,
+      "ms": 926
+    },
+    {
+      "name": "rehearsal round ends with a summary",
+      "ok": true,
+      "ms": 4342
+    },
+    {
+      "name": "export: PDF and HTML defense kits are written and valid",
+      "ok": true,
+      "ms": 3145
+    },
+    {
+      "name": "switch panel creates a second review; history lists both",
+      "ok": true,
+      "ms": 6868
+    },
+    {
+      "name": "notes and statuses survive a restart",
+      "ok": true,
+      "ms": 1963
+    },
+    {
+      "name": "delete a review from history",
+      "ok": true,
+      "ms": 1023
+    },
+    {
+      "name": "re-check an updated file keeps notes and reports changes; a moved file can be located",
+      "ok": true,
+      "ms": 4853
+    },
+    {
+      "name": "clear error for encrypted.pdf",
+      "ok": true,
+      "ms": 1954
+    },
+    {
+      "name": "clear error for protected.docx",
+      "ok": true,
+      "ms": 1825
+    },
+    {
+      "name": "clear error for legacy.ppt",
+      "ok": true,
+      "ms": 1439
+    },
+    {
+      "name": "clear error for scanned.pdf",
+      "ok": true,
+      "ms": 2093
+    },
+    {
+      "name": "clear error for bomb.docx",
+      "ok": true,
+      "ms": 1996
+    },
+    {
+      "name": "clear error for truncated.pptx",
+      "ok": true,
+      "ms": 1788
+    },
+    {
+      "name": "clear error for wrongtype.pptx",
+      "ok": true,
+      "ms": 1843
+    },
+    {
+      "name": "clear error for empty.pptx",
+      "ok": true,
+      "ms": 1398
+    },
+    {
+      "name": "clear error for binary.txt",
+      "ok": true,
+      "ms": 1854
+    },
+    {
+      "name": "analysis timeout stops the reader and explains it",
+      "ok": true,
+      "ms": 1447
+    },
+    {
+      "name": "cancel during analysis returns to home without an error",
+      "ok": true,
+      "ms": 2370
+    },
+    {
+      "name": "reviews en_report.pdf as executive",
+      "ok": true,
+      "ms": 2456
+    },
+    {
+      "name": "reviews ar_logical.pdf as grant",
+      "ok": true,
+      "ms": 2419
+    },
+    {
+      "name": "reviews client.odp as client",
+      "ok": true,
+      "ms": 2409
+    },
+    {
+      "name": "reviews en_proposal.docx as grant",
+      "ok": true,
+      "ms": 2446
+    },
+    {
+      "name": "large deck (400 slides, notes) is reviewed within 20 s",
+      "ok": true,
+      "ms": 2880
+    },
+    {
+      "name": "a synthetic drop without a real file path is refused politely",
+      "ok": true,
+      "ms": 1132
+    },
+    {
+      "name": "Arabic interface, RTL layout and an Arabic thesis reviewed in Arabic",
+      "ok": true,
+      "ms": 3119
+    },
+    {
+      "name": "theme, history off and delete-all in settings",
+      "ok": true,
+      "ms": 4592
+    },
+    {
+      "name": "keyboard shortcuts: Ctrl+, settings, F1 help, Ctrl+N home; Esc closes dialogs",
+      "ok": true,
+      "ms": 1442
+    },
+    {
+      "name": "small window (900×620): no horizontal overflow on main screens",
+      "ok": true,
+      "ms": 3535
+    }
+  ]
+}

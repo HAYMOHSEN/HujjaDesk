@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "guest": "Windows 11 Enterprise Evaluation x64 build 26300",
+  "account": "standard Reviewer",
+  "method": "Microsoft enforced S mode test policy with its supplied Appx test signer",
+  "policy": {
+    "eventId": 3099,
+    "recordId": 29,
+    "policy": "SIPolicyAppxRootDevMode",
+    "status": "0x0",
+    "options": "0x82880004",
+    "sha256": "10E9DEFF4C05E897CF6A7195764829A8BA79EA8CF77A2613A4A633401ACE0458",
+    "observedAppDenials": 0,
+    "exportedEventCount": 35
+  },
+  "systemInformation": {
+    "App Control for Business policy": "Enforced",
+    "App Control for Business user mode policy": "Enforced"
+  },
+  "package": {
+    "manifestDifference": "Identity Publisher only",
+    "qaSha256": "40E30F3C7322D52EB38705A51357F11DB950F198A042C304D767333C3A86E868",
+    "identicalApplicationAndAssetEntries": 33,
+    "qaPublisher": "CN=Appx Test Root Agency Ex",
+    "storeSha256": "3BD843BA1C336C9B730F7EB6BD1F8D3853F21B7E494A1857ADA5CDF9DFE3F1F8"
+  },
+  "input": {
+    "sha256": "547F3FAE91312BF4DC95CF994D4D4D88A45B77BAADC9002DF6D04E3FE2B05C70",
+    "guestPath": "D:\\Fleet.docx",
+    "fixture": "Fleet Electrification Pilot - Board Paper.docx"
+  },
+  "analysis": {
+    "sections": 6,
+    "questions": 12,
+    "readinessEstimate": 47,
+    "result": "pass"
+  },
+  "exportAttempts": [
+    {
+      "applicationLog": "EPERM: operation not permitted, mkdir 'R:\\'",
+      "result": "failed",
+      "target": "R:\\defense.pdf"
+    },
+    {
+      "verifiedSourceFigures": [
+        "18%",
+        "$410,000"
+      ],
+      "pages": 5,
+      "pageSize": "A4",
+      "result": "pass",
+      "bytes": 112184,
+      "sha256": "B10B87220A262D77810A69563194345951881B9B2EEF5CB881CE1BC317F98025",
+      "target": "Documents\\Fleet - Defense kit.pdf"
+    }
+  ],
+  "diagnostics": [
+    "2026-12-04T17:43:18.118Z INFO  analysis finished {\"ms\":3862,\"ok\":true}",
+    "2026-12-04T17:44:32.186Z ERROR ipc export:run Error: EPERM: operation not permitted, mkdir 'R:\\'",
+    "2026-12-04T17:45:30.409Z INFO  exported {\"format\":\"pdf\"}"
+  ]
+}

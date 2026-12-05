@@ -1,0 +1,103 @@
+Identity
+  PASS  electron-builder.yml appx.identityName = identity.json identityName (Jotech.HujjaDesk)
+  PASS  electron-builder.yml appx.publisher = identity.json publisher (CN=73B709AB-BF94-4318-AE43-BAAA136F59D9)
+  PASS  electron-builder.yml appx.publisherDisplayName = identity.json publisherDisplayName (Jotech)
+  PASS  electron-builder.yml appx.displayName = identity.json displayName (HujjaDesk)
+  PASS  electron-builder.yml appx.applicationId = identity.json applicationId (HujjaDesk)
+  PASS  electron-builder.yml appx.minVersion = identity.json minVersion (10.0.17763.0)
+  PASS  publisher is a Partner Center CN (GUID)
+  PASS  package.json version 1.0.0 → package version 1.0.0.0
+  PASS  owner-confirmed Partner Center identity
+Manifest tiles (build/appx)
+  PASS  no scale/targetsize/contrast variants (avoids makepri)
+  PASS  StoreLogo.png is 50×50 PNG
+  PASS  Square44x44Logo.png is 44×44 PNG
+  PASS  SmallTile.png is 71×71 PNG
+  PASS  Square150x150Logo.png is 150×150 PNG
+  PASS  Wide310x150Logo.png is 310×150 PNG
+  PASS  LargeTile.png is 310×310 PNG
+  PASS  exactly six tile images
+Package manifest (Build\startup-perf\unpacked\AppxManifest.xml)
+  PASS  Identity Name matches identity.json
+  PASS  Identity Publisher matches
+  PASS  Identity Version 1.0.0.0
+  PASS  PublisherDisplayName matches
+  PASS  capabilities: runFullTrust
+  PASS  MinVersion 10.0.17763.0
+  PASS  declares language en-US
+  PASS  declares language ar
+Listing text
+  PASS  en/copyright.txt: no other brand names
+  PASS  en/description.txt: no other brand names
+  PASS  en/description.txt: 1129 ≤ 10000 characters
+  PASS  en/product-features.txt: no other brand names
+  PASS  en/product-name-long.txt: no other brand names
+  PASS  en/product-name.txt: no other brand names
+  PASS  en/product-name.txt: 9 ≤ 256 characters
+  PASS  en/screenshot-captions.txt: no other brand names
+  PASS  en/search-terms.txt: no other brand names
+  PASS  en/short-description.txt: no other brand names
+  PASS  en/short-description.txt: 161 ≤ 1000 characters
+  PASS  en/short-title.txt: no other brand names
+  PASS  en/system-requirements.txt: no other brand names
+  PASS  en/whats-new.txt: no other brand names
+  PASS  en/whats-new.txt: 14 ≤ 1500 characters
+  PASS  en/description.txt is prose (no bullet list)
+  PASS  en/description.txt makes no “AI-powered / unlimited / free” claim
+  PASS  en/product-features.txt: 5 lines, each ≤ 200 characters
+  PASS  en/search-terms.txt: 7 terms, 14 words
+  PASS  en/screenshot-captions.txt: each caption ≤ 200 characters
+  PASS  ar/copyright.txt: no other brand names
+  PASS  ar/description.txt: no other brand names
+  PASS  ar/description.txt: 907 ≤ 10000 characters
+  PASS  ar/product-features.txt: no other brand names
+  PASS  ar/product-name-long.txt: no other brand names
+  PASS  ar/product-name.txt: no other brand names
+  PASS  ar/product-name.txt: 9 ≤ 256 characters
+  PASS  ar/screenshot-captions.txt: no other brand names
+  PASS  ar/search-terms.txt: no other brand names
+  PASS  ar/short-description.txt: no other brand names
+  PASS  ar/short-description.txt: 133 ≤ 1000 characters
+  PASS  ar/short-title.txt: no other brand names
+  PASS  ar/system-requirements.txt: no other brand names
+  PASS  ar/whats-new.txt: no other brand names
+  PASS  ar/whats-new.txt: 14 ≤ 1500 characters
+  PASS  ar/description.txt is prose (no bullet list)
+  PASS  ar/description.txt makes no “AI-powered / unlimited / free” claim
+  PASS  ar/product-features.txt: 5 lines, each ≤ 200 characters
+  PASS  ar/search-terms.txt: 7 terms, 15 words
+  PASS  ar/screenshot-captions.txt: each caption ≤ 200 characters
+  PASS  notes for certification ≤ 2000 characters
+  PASS  in-app privacy URL (https://getjotech.com/hujjadesk/privacy) matches the Partner Center answer
+Screenshots and promotional images
+  PASS  en: 10 screenshots (1–10)
+  PASS  en/01-home.png 1440×900
+  PASS  en/02-question-detail.png 1440×900
+  PASS  en/03-figures-mismatch.png 1440×900
+  PASS  en/04-coverage.png 1440×900
+  PASS  en/05-figures.png 1440×900
+  PASS  en/06-rehearsal.png 1440×900
+  PASS  en/07-rehearsal-framework.png 1440×900
+  PASS  en/08-history.png 1440×900
+  PASS  en/09-export.png 1440×900
+  PASS  en/10-dark-theme.png 1440×900
+  PASS  ar: 10 screenshots (1–10)
+  PASS  ar/01-home.png 1440×900
+  PASS  ar/02-question-detail.png 1440×900
+  PASS  ar/03-figures-mismatch.png 1440×900
+  PASS  ar/04-coverage.png 1440×900
+  PASS  ar/05-figures.png 1440×900
+  PASS  ar/06-rehearsal.png 1440×900
+  PASS  ar/07-rehearsal-framework.png 1440×900
+  PASS  ar/08-history.png 1440×900
+  PASS  ar/09-export.png 1440×900
+  PASS  ar/10-dark-theme.png 1440×900
+  PASS  Promotional/store-app-tile-icon-300x300.png 300×300
+  PASS  Promotional/poster-art-1440x2160-en.png 1440×2160
+  PASS  Promotional/poster-art-1440x2160-ar.png 1440×2160
+  PASS  Promotional/box-art-2160x2160-en.png 2160×2160
+  PASS  Promotional/box-art-2160x2160-ar.png 2160×2160
+  PASS  Promotional/super-hero-art-3840x2160.png 3840×2160
+  PASS  super hero art has no transparency
+
+PASSED: 0 failure(s), 0 warning(s)

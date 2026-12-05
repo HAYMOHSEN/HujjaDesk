@@ -1,0 +1,3 @@
+235dd84552bab78700bb75c10bbd20b383dd828a4c9211252e1b0416202a7710  Package/HujjaDesk_1.0.3.0_x64.msix
+9c1c58ae0e1193114cb05062252a89cffb9e222ef1ffc3439cbda28d0d5f030d  Local-test/HujjaDesk-Windows-x64.zip
+aaf8abde22b4f4d639565afdc376dccc988dda294a00b0d2080fcb682211ca15  HujjaDesk-source.zip

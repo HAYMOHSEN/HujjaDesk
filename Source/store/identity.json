@@ -1,0 +1,12 @@
+{
+  "_comment": "Package identity. Identity values confirmed by the product owner. Keep in sync with electron-builder.yml (npm run store-check verifies).",
+  "identityName": "Jotech.HujjaDesk",
+  "publisher": "CN=73B709AB-BF94-4318-AE43-BAAA136F59D9",
+  "publisherDisplayName": "Jotech",
+  "displayName": "HujjaDesk",
+  "applicationId": "HujjaDesk",
+  "description": "Offline pitch and defense rehearsal: anticipates the hard questions reviewers will ask about your deck, thesis or proposal.",
+  "languages": ["en-US", "ar"],
+  "minVersion": "10.0.17763.0",
+  "maxVersionTested": "10.0.26100.0"
+}

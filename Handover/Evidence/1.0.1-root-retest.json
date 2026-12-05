@@ -1,0 +1,50 @@
+{
+  "version": "1.0.1.0",
+  "storeSHA256": "6cc1d85131be640a0a08bddea8eb7568351d2215eecd553d1ee89bbe4afdb9e1",
+  "qaSHA256": "ca01f92118b7b2a0ebe82afb79cdf8a22594f48613bd9e0347f8e2299265f1f8",
+  "identicalAppAndAssetEntries": 33,
+  "qaPublisher": "CN=Appx Test Root Agency Ex",
+  "guest": "Windows 11 Enterprise Evaluation build 26300, standard Reviewer",
+  "policy": "SIPolicyAppxRootDevMode",
+  "eventId": 3099,
+  "recordId": 41,
+  "status": "0x0",
+  "policySHA256": "10E9DEFF4C05E897CF6A7195764829A8BA79EA8CF77A2613A4A633401ACE0458",
+  "systemInformation": {
+    "App Control for Business policy": "Enforced",
+    "App Control for Business user mode policy": "Enforced"
+  },
+  "input": "Fleet.docx",
+  "sections": 6,
+  "questions": 12,
+  "exports": [
+    {
+      "destination": "R:\\Root-Fixed.pdf",
+      "bytes": 112075,
+      "sha256": "722b94471a3c2067314954883244df08ec0b2b7074fa237f37f23343019edf33",
+      "pages": 5,
+      "points": [
+        594.95996,
+        841.91998
+      ],
+      "figures": [
+        "18%",
+        "$410,000"
+      ]
+    },
+    {
+      "destination": "C:\\Users\\Reviewer\\Documents\\Documents-Fixed.pdf",
+      "bytes": 112078,
+      "sha256": "9aa49d1b32a16c676d5244891e29fa9c17182b9e3a3194c0af514a9ace285d43",
+      "pages": 5,
+      "points": [
+        594.95996,
+        841.91998
+      ],
+      "figures": [
+        "18%",
+        "$410,000"
+      ]
+    }
+  ]
+}

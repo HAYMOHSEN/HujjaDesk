@@ -1,0 +1,6 @@
+35 unsigned entries identical in WACK copy, excluding content types
+27 portable files match the MSIX
+7937884b02304c97b5676bc275e5b19e3e3e0bd66d06b2ffbaf8bd722147640b HujjaDesk_1.0.2.0_x64.msix
+813500eddff2284a1a6f1023c55697f235cd6fb78d004a5f64480d7222ac0c16 certification.msix
+f84dc56699bcb549d462e0e6b9b709a0d23a6bd5648440454e3e8e47883a77af HujjaDesk-Windows-x64.zip
+8a3f0dbeb507ef093267582331c5b0dbbc9793699b44961941f1da1972c517aa HujjaDesk-source.zip

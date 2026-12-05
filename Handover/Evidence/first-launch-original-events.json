@@ -1,0 +1,69 @@
+[
+  {
+    "utc": "2026-12-04 11:20:52.799438+00:00",
+    "source": "Microsoft-Windows-AppModel-Runtime/Admin",
+    "eventId": 39,
+    "fields": {
+      "AppContainerName": "Jotech.HujjaDesk_7ftfft0yzbp2p"
+    }
+  },
+  {
+    "utc": "2026-12-04 11:21:04.996605+00:00",
+    "source": "Microsoft-Windows-TWinUI/Operational",
+    "eventId": 1621,
+    "fields": {
+      "ApplicationId": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+      "Result": "0"
+    }
+  },
+  {
+    "utc": "2026-12-04 11:21:05.615873+00:00",
+    "source": "Microsoft-Windows-AppModel-Runtime/Admin",
+    "eventId": 210,
+    "fields": {
+      "PackageName": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+    }
+  },
+  {
+    "utc": "2026-12-04 11:21:43.975424+00:00",
+    "source": "Microsoft-Windows-AppModel-Runtime/Admin",
+    "eventId": 211,
+    "fields": {
+      "ProcessID": "932",
+      "PackageName": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+    }
+  },
+  {
+    "utc": "2026-12-04 11:21:46.351797+00:00",
+    "source": "Microsoft-Windows-AppModel-Runtime/Admin",
+    "eventId": 201,
+    "fields": {
+      "ProcessID": "932",
+      "ImageName": "HujjaDesk.exe",
+      "ApplicationName": "Jotech.HujjaDesk_7ftfft0yzbp2p!HujjaDesk",
+      "PackageName": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+    }
+  },
+  {
+    "utc": "2026-12-04 11:23:41.057150+00:00",
+    "source": "Microsoft-Windows-AppModel-Runtime/Admin",
+    "eventId": 217,
+    "fields": {
+      "PackageName": "Jotech.HujjaDesk_1.0.0.0_x64__7ftfft0yzbp2p"
+    }
+  },
+  {
+    "utc": "2026-12-04 11:23:44.112331+00:00",
+    "source": "Microsoft-Windows-AppModel-Runtime/Admin",
+    "eventId": 41,
+    "fields": {
+      "AppContainerName": "Jotech.HujjaDesk_7ftfft0yzbp2p"
+    }
+  },
+  {
+    "utc": "2026-12-04 11:23:44.282726+00:00",
+    "source": "Application",
+    "eventId": 2562,
+    "fields": {}
+  }
+]

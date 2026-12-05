@@ -1,0 +1,1 @@
+All 27 portable files match their optimized MSIX entries byte for byte. All 35 entries shared between the unsigned candidate and the QA-signed copy apart from [Content_Types].xml match byte for byte, including the manifest and block map.

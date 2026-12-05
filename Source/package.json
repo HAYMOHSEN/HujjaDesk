@@ -1,0 +1,36 @@
+{
+  "name": "hujjadesk",
+  "productName": "HujjaDesk",
+  "version": "1.0.3",
+  "description": "HujjaDesk - offline pitch and defense rehearsal: anticipates the hard questions reviewers will ask about your deck, thesis or proposal.",
+  "author": "Jotech <haymohsen@gmail.com>",
+  "license": "UNLICENSED",
+  "private": true,
+  "homepage": "https://getjotech.com",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/unit/*.test.js",
+    "fuzz": "node test/fuzz/fuzz.js",
+    "fixtures": "python3 test/fixtures/make_fixtures.py test/fixtures/files",
+    "e2e": "node test/e2e/e2e.mjs",
+    "fonts": "node scripts/copy-fonts.js",
+    "store-check": "node scripts/store-check.js",
+    "dist:dir": "electron-builder --win dir --x64 --publish never",
+    "dist:linux-dir": "electron-builder --linux dir --x64",
+    "dist:store": "electron-builder --win appx --x64 --publish never",
+    "msix": "node scripts/make-msix.js"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438",
+    "saxes": "^6.0.0",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2",
+    "playwright": "^1.65.1"
+  }
+}

@@ -1,0 +1,56 @@
+
+> hujjadesk@1.0.0 test
+> node --test test/unit/*.test.js
+
+✔ normalisation folds Arabic variants, digits and diacritics, and maps back to the original (2.9404ms)
+✔ every persona has pillars and the engine runs for each (1313.4639ms)
+✔ unknown persona falls back to academic; empty input does not crash (0.4098ms)
+✔ missing pillars become critical questions; covered pillars record where (91.9971ms)
+✔ regression: Arabic terms written with ta marbuta now match (client proof pillar) (411.1507ms)
+✔ superlatives are flagged, negated ones are not (133.9323ms)
+✔ vague intensifiers are flagged only without a number, never for "statistically significant" (2.1805ms)
+✔ comparisons need a baseline; evidence needs a citation (33.4815ms)
+✔ assumptions, vague timing and hedges are detected in English and Arabic (3.4075ms)
+✔ the same wording on several slides becomes one question with all references (3.168ms)
+✔ figures: percentages, money, Arabic digits, multipliers; years and slide numbers ignored (4.5562ms)
+✔ inconsistent figures with the same label are flagged (1.2511ms)
+✔ uncited figures get one metric question per section; cited sections do not (0.4764ms)
+✔ dense slides are flagged; hidden slides and documents are not (1.6575ms)
+✔ speaker notes are analysed only when included (0.6527ms)
+✔ question cap, classic reservation and round-robin across slides (5.9402ms)
+✔ readiness is bounded and a well-prepared deck scores higher than a weak one (1.792ms)
+✔ question language: auto follows the document, explicit choice wins (110.8179ms)
+✔ question ids are stable between runs and unique within a report (0.9292ms)
+✔ excerpts highlight exactly the trigger in the original text (1.033ms)
+✔ performance: a 1.5 MB document is analysed quickly and pathological input does not hang (7342.7288ms)
+✔ precision: "forecast" as a noun is not an assumption; "we expect" is (1.3591ms)
+✔ precision: a short label matches its longer form; figures in a mismatch get no separate metric question (1.0307ms)
+✔ pptx: slide order, titles, tables, groups, chart titles, notes and hidden slides (57.1164ms)
+✔ pptx: Arabic deck keeps text, Arabic-Indic digits and notes (23.5409ms)
+✔ docx: headings become sections, tables are read, deleted (tracked) text is ignored (39.7264ms)
+✔ docx without headings is chunked by paragraph numbers (37.7623ms)
+✔ pdf: English pages, Arabic visual-order and glyph-positioned Arabic come out in reading order (1534.3053ms)
+✔ OpenDocument presentation and text (69.5675ms)
+✔ text: UTF-8, UTF-16 with BOM, Windows-1256 Arabic, Markdown headings without code blocks (29.8817ms)
+✔ hostile and damaged files fail with clear error codes (106.3082ms)
+✔ a directory with a document extension is refused (4.4402ms)
+✔ settings: defaults, validation and persistence (38.7654ms)
+✔ settings: a corrupt file falls back to the backup, then to defaults (42.0778ms)
+✔ atomic writes: 200 concurrent writes leave a valid file and no temp files (1743.064ms)
+✔ sessions: save, list, get, reload, delete; index rebuilt if lost (1568.3603ms)
+✔ history off: sessions live in memory and files are removed; back on writes them again (132.2311ms)
+✔ question updates are validated; custom questions can be added and deleted (36.0139ms)
+✔ re-check keeps notes and statuses for questions that still apply and reports the change (36.3003ms)
+✔ report HTML escapes document content and respects options (55.9232ms)
+✔ runJob reuses stored sections without the file (264.211ms)
+✔ an export overwrite preserves an existing sibling backup (11.7147ms)
+✔ queued deletion wins over an earlier save and clears index backups (59.6852ms)
+✔ a failed review deletion is reported and can be retried (45.9597ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9735.0181
